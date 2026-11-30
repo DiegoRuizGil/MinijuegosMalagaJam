@@ -2,30 +2,32 @@
 
 [ext_resource type="Script" uid="uid://cac0sb6a3ske3" path="res://Minigames/FotomatonMinigame/Scripts/FotomatonMinigame.gd" id="1_o28q0"]
 [ext_resource type="Resource" uid="uid://dhlrhnxsk35rp" path="res://Minigames/FotomatonMinigame/Data/FotomatonData.tres" id="2_5c2be"]
-[ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/pose_info.gd" id="2_storp"]
+[ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="2_storp"]
+[ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="3_2swnt"]
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="3_a6myq"]
 [ext_resource type="Script" uid="uid://byryohecqvrbx" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_points.gd" id="3_emk4p"]
+[ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="3_mx0ml"]
 [ext_resource type="Script" uid="uid://clsuwg880s1u5" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_audio_manager.gd" id="3_ncjo6"]
 [ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="4_qm1a7"]
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="5_tn6ve"]
-[ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/poses_manager.gd" id="7_mx2n6"]
+[ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="7_mx2n6"]
 [ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="8_a6myq"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="8_djisr"]
-[ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/camera_lens.gd" id="9_qm1a7"]
-[ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/battery.gd" id="10_awpip"]
+[ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/Camera/camera_lens.gd" id="9_qm1a7"]
+[ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_awpip"]
 [ext_resource type="Texture2D" uid="uid://b658jj2qsvfra" path="res://Minigames/FotomatonMinigame/Images/battery.png" id="10_tn6ve"]
-[ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_flash.gd" id="11_0si0a"]
-[ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/print_slot.gd" id="14_5ysns"]
+[ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="11_0si0a"]
+[ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/Camera/print_slot.gd" id="14_5ysns"]
 [ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Images/sleepy_cat.jpg" id="14_leudu"]
 [ext_resource type="Texture2D" uid="uid://mpqdrobkdwnb" path="res://Minigames/FotomatonMinigame/Images/surprise_cat.jpg" id="15_34hid"]
-[ext_resource type="Script" uid="uid://cenajphi03xy7" path="res://Minigames/FotomatonMinigame/Scripts/polaroid.gd" id="16_jvjrc"]
-[ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_character.gd" id="18_obol8"]
+[ext_resource type="Script" uid="uid://cenajphi03xy7" path="res://Minigames/FotomatonMinigame/Scripts/Camera/polaroid.gd" id="16_jvjrc"]
+[ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="18_obol8"]
 [ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Images/angry_cat.jpg" id="18_u4coy"]
 [ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="19_dkqvq"]
 [ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Images/happy_cat.jpg" id="19_obol8"]
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="21_afom1"]
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="23_pjw1q"]
-[ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/photo_viewport.gd" id="24_kxi6y"]
+[ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="24_kxi6y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pjw1q"]
 shader = ExtResource("23_pjw1q")
@@ -146,24 +148,39 @@ _data = {
 &"surprise": SubResource("Animation_obol8")
 }
 
-[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "player_points", "battery", "camera_lens", "photo_viewport", "poses_manager", "print_slot", "canvas_layer")]
+[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "player_points", "fotomaton_camera", "poses_manager", "canvas_layer")]
 script = ExtResource("1_o28q0")
 minigame_timer = NodePath("Minigame Timer")
 player_points = NodePath("CanvasLayer/UI Root/Points Controller")
-battery = NodePath("CanvasLayer/UI Root/Battery")
-camera_lens = NodePath("CanvasLayer/UI Root/Camera Lens")
-photo_viewport = NodePath("Photo Viewport")
+fotomaton_camera = NodePath("Fotomaton Camera")
 poses_manager = NodePath("Poses Manager")
-print_slot = NodePath("CanvasLayer/UI Root/Print Slot")
 canvas_layer = NodePath("CanvasLayer")
 minigameData = ExtResource("2_5c2be")
 
-[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230]
-wait_time = 15.0
-one_shot = true
-
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
 script = ExtResource("3_ncjo6")
+
+[node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
+script = ExtResource("3_2swnt")
+battery = NodePath("../CanvasLayer/UI Root/Battery")
+camera_lens = NodePath("../CanvasLayer/UI Root/Camera Lens")
+photo_viewport = NodePath("Photo Viewport")
+print_slot = NodePath("../CanvasLayer/UI Root/Print Slot")
+
+[node name="Photo Viewport" type="SubViewport" parent="Fotomaton Camera" unique_id=195824233 node_paths=PackedStringArray("main_camera", "lens", "photo_camera")]
+render_target_update_mode = 0
+script = ExtResource("24_kxi6y")
+main_camera = NodePath("../../Main Camera")
+lens = NodePath("../../CanvasLayer/UI Root/Camera Lens")
+photo_camera = NodePath("Photo Camera")
+
+[node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
+
+[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
+wait_time = 15.0
+one_shot = true
+script = ExtResource("3_mx0ml")
+progress_bar = NodePath("../CanvasLayer/UI Root/Minigame ProgressBar")
 
 [node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "character", "target_pose_image", "target_pose_label")]
 script = ExtResource("7_mx2n6")
@@ -215,6 +232,13 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 script = ExtResource("11_0si0a")
 hold_time = 0.1
+
+[node name="Minigame ProgressBar" type="ProgressBar" parent="CanvasLayer/UI Root" unique_id=270788479]
+layout_mode = 0
+offset_top = 248.0
+offset_right = 283.0
+offset_bottom = 298.0
+max_value = 1.0
 
 [node name="Points Controller" type="VBoxContainer" parent="CanvasLayer/UI Root" unique_id=1333427269 node_paths=PackedStringArray("players_labels")]
 layout_mode = 1
@@ -519,15 +543,6 @@ vertical_alignment = 1
 
 [node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023]
 transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.7397552)
-
-[node name="Photo Viewport" type="SubViewport" parent="." unique_id=195824233 node_paths=PackedStringArray("main_camera", "lens", "photo_camera")]
-render_target_update_mode = 0
-script = ExtResource("24_kxi6y")
-main_camera = NodePath("../Main Camera")
-lens = NodePath("../CanvasLayer/UI Root/Camera Lens")
-photo_camera = NodePath("Photo Camera")
-
-[node name="Photo Camera" type="Camera3D" parent="Photo Viewport" unique_id=1879208011]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
 transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.5218812, 0.85301816, -0.09739855, -0.8489624, 0.51939994, 0.05762911, 6.8612404, 7.0410347)
