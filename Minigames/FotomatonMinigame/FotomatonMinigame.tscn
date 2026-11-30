@@ -29,6 +29,10 @@
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="23_pjw1q"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="24_kxi6y"]
 
+[sub_resource type="Curve" id="Curve_vit5a"]
+_data = [Vector2(0, 0), 0.0, 3.181818, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pjw1q"]
 shader = ExtResource("23_pjw1q")
 shader_parameter/effect_amount = 1.40000018525
@@ -160,6 +164,12 @@ minigameData = ExtResource("2_5c2be")
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
 script = ExtResource("3_ncjo6")
 
+[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
+wait_time = 15.0
+one_shot = true
+script = ExtResource("3_mx0ml")
+progress_bar = NodePath("../CanvasLayer/UI Root/Minigame ProgressBar")
+
 [node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
 script = ExtResource("3_2swnt")
 battery = NodePath("../CanvasLayer/UI Root/Battery")
@@ -176,18 +186,15 @@ photo_camera = NodePath("Photo Camera")
 
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
 
-[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
-wait_time = 15.0
-one_shot = true
-script = ExtResource("3_mx0ml")
-progress_bar = NodePath("../CanvasLayer/UI Root/Minigame ProgressBar")
-
-[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "character", "target_pose_image", "target_pose_label")]
+[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "character", "target_pose_image", "target_pose_label")]
 script = ExtResource("7_mx2n6")
 current_pose_timer = NodePath("Current Pose Timer")
+minigame_timer = NodePath("../Minigame Timer")
 target_pose_weight = 2.0
 poses_array = Array[ExtResource("2_storp")]([ExtResource("3_a6myq"), ExtResource("4_qm1a7"), ExtResource("5_tn6ve"), ExtResource("8_djisr")])
 character = NodePath("../Character")
+start_interval = 1.0
+speed_curve = SubResource("Curve_vit5a")
 target_pose_image = NodePath("../CanvasLayer/UI Root/Target Pose")
 target_pose_label = NodePath("../CanvasLayer/UI Root/Target Pose/Target Pose Label")
 
