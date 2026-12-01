@@ -1,6 +1,9 @@
 extends Node
 class_name FotomatonAudioManager
 
+@export var sfx_collection: Dictionary[StringName, AudioStream]
+
+
 const SFX_POOL_SIZE := 8
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
@@ -39,6 +42,10 @@ func stop_music(fade_out := 0.5) -> void:
 
 
 # --- SFX ---
+func play_sfx_id(sfx_id: String, volume_db := 0.0, pitch_variation := 0.0) -> void:
+	if sfx_collection.has(sfx_id):
+		play_sfx(sfx_collection.get(sfx_id), volume_db, pitch_variation)
+
 func play_sfx(stream: AudioStream, volume_db := 0.0, pitch_variation := 0.0) -> void:
 	var p := _get_free_player()
 	p.stream = stream

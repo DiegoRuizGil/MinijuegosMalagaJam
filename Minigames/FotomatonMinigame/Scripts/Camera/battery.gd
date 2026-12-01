@@ -16,7 +16,7 @@ signal charged
 
 var _jump_tweens: Array[Tween] = []
 
-const BATTERY_SFX := preload("res://Minigames/FotomatonMinigame/Audio/SFX/battery_0.WAV")
+const BATTERY_SFX := &"battery"
 
 
 func _ready() -> void:
@@ -47,7 +47,7 @@ func _on_cooldown_finished() -> void:
 	for sprite in sprites:
 		sprite.modulate = Color.WHITE
 	_play_ready_wave()
-	audio_manager.play_sfx(BATTERY_SFX)
+	audio_manager.play_sfx_id(BATTERY_SFX)
 	charged.emit()
 
 

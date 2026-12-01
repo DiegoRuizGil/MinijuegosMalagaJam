@@ -21,7 +21,7 @@ class_name CameraLens
 
 var _tween: Tween
 
-const TAKE_PHOTO_SFX := preload("res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV")
+const TAKE_PHOTO_SFX := &"take_photo"
 
 
 func _ready() -> void:
@@ -34,7 +34,7 @@ func take_photo() -> void:
 		_tween.kill()
 	
 	flash.flash()
-	audio_manager.play_sfx(TAKE_PHOTO_SFX, 0.0, 0.05)
+	audio_manager.play_sfx_id(TAKE_PHOTO_SFX, 0.0, 0.05)
 	_tween = create_tween()
 	_tween.tween_property(self, "scale", Vector2.ONE * shoot_scale, shoot_duration) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

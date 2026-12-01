@@ -7,8 +7,10 @@
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="3_a6myq"]
 [ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="3_mx0ml"]
 [ext_resource type="Script" uid="uid://clsuwg880s1u5" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_audio_manager.gd" id="3_ncjo6"]
+[ext_resource type="AudioStream" uid="uid://0qc25i2ixkey" path="res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV" id="4_3kwht"]
 [ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="4_qm1a7"]
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="5_tn6ve"]
+[ext_resource type="AudioStream" uid="uid://cr2gr0dhlc2bd" path="res://Minigames/FotomatonMinigame/Audio/SFX/battery_0.WAV" id="5_uq6gl"]
 [ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="7_mx2n6"]
 [ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="8_a6myq"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="8_djisr"]
@@ -187,6 +189,10 @@ minigameData = ExtResource("2_5c2be")
 
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
 script = ExtResource("3_ncjo6")
+sfx_collection = Dictionary[String, AudioStream]({
+"battery": ExtResource("5_uq6gl"),
+"take_photo": ExtResource("4_3kwht")
+})
 
 [node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
 wait_time = 20.0
