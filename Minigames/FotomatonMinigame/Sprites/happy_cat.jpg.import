@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oug5daolt3v8"
-path.s3tc="res://.godot/imported/sleepy_cat.jpg-7d7375337c3c699de28baa8c57fe0ecc.s3tc.ctex"
+uid="uid://5utvdylesuyj"
+path.s3tc="res://.godot/imported/happy_cat.jpg-815f79b84e9deb3e850d598fad10e475.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Images/sleepy_cat.jpg"
-dest_files=["res://.godot/imported/sleepy_cat.jpg-7d7375337c3c699de28baa8c57fe0ecc.s3tc.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/happy_cat.jpg"
+dest_files=["res://.godot/imported/happy_cat.jpg-815f79b84e9deb3e850d598fad10e475.s3tc.ctex"]
 
 [params]
 

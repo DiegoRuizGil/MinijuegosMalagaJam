@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="2_storp"]
 [ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="3_2swnt"]
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="3_a6myq"]
-[ext_resource type="Script" uid="uid://byryohecqvrbx" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_points.gd" id="3_emk4p"]
 [ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="3_mx0ml"]
 [ext_resource type="Script" uid="uid://clsuwg880s1u5" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_audio_manager.gd" id="3_ncjo6"]
 [ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="4_qm1a7"]
@@ -15,21 +14,38 @@
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="8_djisr"]
 [ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/Camera/camera_lens.gd" id="9_qm1a7"]
 [ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_awpip"]
-[ext_resource type="Texture2D" uid="uid://b658jj2qsvfra" path="res://Minigames/FotomatonMinigame/Images/battery.png" id="10_tn6ve"]
+[ext_resource type="Texture2D" uid="uid://b658jj2qsvfra" path="res://Minigames/FotomatonMinigame/Sprites/battery.png" id="10_tn6ve"]
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="11_0si0a"]
+[ext_resource type="Texture2D" uid="uid://bkhuwe7afwu2k" path="res://Minigames/FotomatonMinigame/Sprites/crosshair-080.png" id="11_nbash"]
 [ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/Camera/print_slot.gd" id="14_5ysns"]
-[ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Images/sleepy_cat.jpg" id="14_leudu"]
-[ext_resource type="Texture2D" uid="uid://mpqdrobkdwnb" path="res://Minigames/FotomatonMinigame/Images/surprise_cat.jpg" id="15_34hid"]
+[ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Sprites/sleepy_cat.jpg" id="14_leudu"]
+[ext_resource type="Texture2D" uid="uid://mpqdrobkdwnb" path="res://Minigames/FotomatonMinigame/Sprites/surprise_cat.jpg" id="15_34hid"]
 [ext_resource type="Script" uid="uid://cenajphi03xy7" path="res://Minigames/FotomatonMinigame/Scripts/Camera/polaroid.gd" id="16_jvjrc"]
 [ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="18_obol8"]
-[ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Images/angry_cat.jpg" id="18_u4coy"]
+[ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Sprites/angry_cat.jpg" id="18_u4coy"]
 [ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="19_dkqvq"]
-[ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Images/happy_cat.jpg" id="19_obol8"]
+[ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Sprites/happy_cat.jpg" id="19_obol8"]
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="21_afom1"]
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="23_pjw1q"]
-[ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Images/pngwing.com.png" id="24_3kwht"]
+[ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Sprites/pngwing.com.png" id="24_3kwht"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="24_kxi6y"]
 [ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="29_vit5a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
+atlas = ExtResource("11_nbash")
+region = Rect2(15, 15, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4mfu"]
+atlas = ExtResource("11_nbash")
+region = Rect2(79, 15, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ahog"]
+atlas = ExtResource("11_nbash")
+region = Rect2(79, 79, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn5ri"]
+atlas = ExtResource("11_nbash")
+region = Rect2(15, 79, 54, 54)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
 shader = ExtResource("19_dkqvq")
@@ -53,9 +69,6 @@ outline_size = 10
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pjw1q"]
 shader = ExtResource("23_pjw1q")
 shader_parameter/effect_amount = 1.40000018525
-
-[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
-font_size = 30
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ncjo6"]
 
@@ -164,13 +177,12 @@ shader_parameter/thickness = 0.02999999932944
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
-[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "player_points", "fotomaton_camera", "poses_manager", "canvas_layer")]
+[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "poses_manager", "ui_canvas")]
 script = ExtResource("1_o28q0")
 minigame_timer = NodePath("Minigame Timer")
-player_points = NodePath("CanvasLayer/UI Root/Points Controller")
 fotomaton_camera = NodePath("Fotomaton Camera")
 poses_manager = NodePath("Poses Manager")
-canvas_layer = NodePath("CanvasLayer")
+ui_canvas = [NodePath("Minigame Timer/Timer HUD"), NodePath("Fotomaton Camera/Camera HUD"), NodePath("Poses Manager/Poses HUD")]
 minigameData = ExtResource("2_5c2be")
 
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
@@ -180,11 +192,11 @@ script = ExtResource("3_ncjo6")
 wait_time = 20.0
 one_shot = true
 script = ExtResource("3_mx0ml")
-progress_bar = NodePath("HUD/Minigame ProgressBar")
+progress_bar = NodePath("Timer HUD/Minigame ProgressBar")
 
-[node name="HUD" type="CanvasLayer" parent="Minigame Timer" unique_id=684974646]
+[node name="Timer HUD" type="CanvasLayer" parent="Minigame Timer" unique_id=684974646]
 
-[node name="Minigame ProgressBar" type="ProgressBar" parent="Minigame Timer/HUD" unique_id=270788479]
+[node name="Minigame ProgressBar" type="ProgressBar" parent="Minigame Timer/Timer HUD" unique_id=270788479]
 offset_top = 248.0
 offset_right = 283.0
 offset_bottom = 298.0
@@ -192,23 +204,23 @@ max_value = 1.0
 
 [node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
 script = ExtResource("3_2swnt")
-battery = NodePath("HUD/Battery")
-camera_lens = NodePath("HUD/Camera Lens")
+battery = NodePath("Camera HUD/Battery")
+camera_lens = NodePath("Camera HUD/Camera Lens")
 photo_viewport = NodePath("Photo Viewport")
-print_slot = NodePath("HUD/Print Slot")
+print_slot = NodePath("Camera HUD/Print Slot")
 
 [node name="Photo Viewport" type="SubViewport" parent="Fotomaton Camera" unique_id=195824233 node_paths=PackedStringArray("main_camera", "lens", "photo_camera")]
 render_target_update_mode = 0
 script = ExtResource("24_kxi6y")
 main_camera = NodePath("../../Main Camera")
-lens = NodePath("../HUD/Camera Lens")
+lens = NodePath("../Camera HUD/Camera Lens")
 photo_camera = NodePath("Photo Camera")
 
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
 
-[node name="HUD" type="CanvasLayer" parent="Fotomaton Camera" unique_id=85036732]
+[node name="Camera HUD" type="CanvasLayer" parent="Fotomaton Camera" unique_id=85036732]
 
-[node name="Flash" type="ColorRect" parent="Fotomaton Camera/HUD" unique_id=490739166]
+[node name="Flash" type="ColorRect" parent="Fotomaton Camera/Camera HUD" unique_id=490739166]
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
@@ -220,7 +232,7 @@ color = Color(1, 1, 1, 0)
 script = ExtResource("11_0si0a")
 hold_time = 0.1
 
-[node name="Battery" type="Control" parent="Fotomaton Camera/HUD" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
+[node name="Battery" type="Control" parent="Fotomaton Camera/Camera HUD" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -234,7 +246,7 @@ cooldown_timer = NodePath("Cooldown")
 audio_manager = NodePath("../../../Audio Manager")
 sprites = [NodePath("Cells/Slot/Battery Sprite 1"), NodePath("Cells/Slot2/Battery Sprite 2"), NodePath("Cells/Slot3/Battery Sprite 3"), NodePath("Cells/Slot4/Battery Sprite 4")]
 
-[node name="Cells" type="HBoxContainer" parent="Fotomaton Camera/HUD/Battery" unique_id=114068810]
+[node name="Cells" type="HBoxContainer" parent="Fotomaton Camera/Camera HUD/Battery" unique_id=114068810]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -249,50 +261,50 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 
-[node name="Slot" type="Control" parent="Fotomaton Camera/HUD/Battery/Cells" unique_id=1370157776]
+[node name="Slot" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1370157776]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="Battery Sprite 1" type="TextureRect" parent="Fotomaton Camera/HUD/Battery/Cells/Slot" unique_id=1327288656]
+[node name="Battery Sprite 1" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot" unique_id=1327288656]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("10_tn6ve")
 
-[node name="Slot2" type="Control" parent="Fotomaton Camera/HUD/Battery/Cells" unique_id=1566799752]
+[node name="Slot2" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1566799752]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="Battery Sprite 2" type="TextureRect" parent="Fotomaton Camera/HUD/Battery/Cells/Slot2" unique_id=1530944665]
+[node name="Battery Sprite 2" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot2" unique_id=1530944665]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("10_tn6ve")
 
-[node name="Slot3" type="Control" parent="Fotomaton Camera/HUD/Battery/Cells" unique_id=400445404]
+[node name="Slot3" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=400445404]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="Battery Sprite 3" type="TextureRect" parent="Fotomaton Camera/HUD/Battery/Cells/Slot3" unique_id=849509479]
+[node name="Battery Sprite 3" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot3" unique_id=849509479]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("10_tn6ve")
 
-[node name="Slot4" type="Control" parent="Fotomaton Camera/HUD/Battery/Cells" unique_id=1645475690]
+[node name="Slot4" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1645475690]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 
-[node name="Battery Sprite 4" type="TextureRect" parent="Fotomaton Camera/HUD/Battery/Cells/Slot4" unique_id=1446454808]
+[node name="Battery Sprite 4" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot4" unique_id=1446454808]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("10_tn6ve")
 
-[node name="Cooldown" type="Timer" parent="Fotomaton Camera/HUD/Battery" unique_id=1912173156]
+[node name="Cooldown" type="Timer" parent="Fotomaton Camera/Camera HUD/Battery" unique_id=1912173156]
 one_shot = true
 
-[node name="Camera Lens" type="Control" parent="Fotomaton Camera/HUD" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager")]
+[node name="Camera Lens" type="Control" parent="Fotomaton Camera/Camera HUD" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "corners")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -309,41 +321,29 @@ pivot_offset = Vector2(480, 270)
 script = ExtResource("9_qm1a7")
 flash = NodePath("../Flash")
 audio_manager = NodePath("../../../Audio Manager")
+corners = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL")]
 shoot_duration = 0.1
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
 
-[node name="Top Left" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens" unique_id=210216105]
+[node name="TL" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Camera Lens" unique_id=132662504]
 layout_mode = 1
 offset_right = 80.0
-offset_bottom = 10.0
+offset_bottom = 80.0
+texture = SubResource("AtlasTexture_ty0te")
 
-[node name="ColorRect" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens/Top Left" unique_id=1817948453]
-layout_mode = 0
-offset_right = 15.0
-offset_bottom = 50.0
-
-[node name="Top Right" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens" unique_id=461477541]
+[node name="TR" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Camera Lens" unique_id=810126875]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -80.0
-offset_bottom = 10.0
+offset_bottom = 80.0
 grow_horizontal = 0
 pivot_offset_ratio = Vector2(1, 0)
+texture = SubResource("AtlasTexture_w4mfu")
 
-[node name="ColorRect" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens/Top Right" unique_id=1848473691]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -15.0
-offset_bottom = 50.0
-grow_horizontal = 0
-pivot_offset_ratio = Vector2(1, 0)
-
-[node name="Bottom Right" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens" unique_id=901404029]
+[node name="BR" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Camera Lens" unique_id=988052709]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -351,45 +351,24 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -80.0
-offset_top = -10.0
+offset_top = -80.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
+texture = SubResource("AtlasTexture_3ahog")
 
-[node name="ColorRect" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens/Bottom Right" unique_id=809626233]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -15.0
-offset_top = -50.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-
-[node name="Bottom Left" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens" unique_id=1916707003]
+[node name="BL" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Camera Lens" unique_id=1906938931]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -10.0
+offset_top = -80.0
 offset_right = 80.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
+texture = SubResource("AtlasTexture_bn5ri")
 
-[node name="ColorRect" type="ColorRect" parent="Fotomaton Camera/HUD/Camera Lens/Bottom Left" unique_id=1723276628]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -50.0
-offset_right = 15.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-
-[node name="Print Slot" type="Control" parent="Fotomaton Camera/HUD" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
+[node name="Print Slot" type="Control" parent="Fotomaton Camera/Camera HUD" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -405,7 +384,7 @@ vertical_pos = 100.0
 wait_before_disappearing = 0.5
 disappear_time = 0.25
 
-[node name="Polaroid" type="TextureRect" parent="Fotomaton Camera/HUD/Print Slot" unique_id=1323892106 node_paths=PackedStringArray("photo", "player_tag", "player_label")]
+[node name="Polaroid" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Print Slot" unique_id=1323892106 node_paths=PackedStringArray("photo", "player_tag", "player_label")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -425,7 +404,7 @@ photo = NodePath("Photo")
 player_tag = NodePath("Player Tag")
 player_label = NodePath("Player Tag/Label")
 
-[node name="Photo" type="TextureRect" parent="Fotomaton Camera/HUD/Print Slot/Polaroid" unique_id=268336629]
+[node name="Photo" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Print Slot/Polaroid" unique_id=268336629]
 material = SubResource("ShaderMaterial_kxi6y")
 layout_mode = 1
 anchors_preset = 5
@@ -440,7 +419,7 @@ pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("14_leudu")
 expand_mode = 1
 
-[node name="Player Tag" type="ColorRect" parent="Fotomaton Camera/HUD/Print Slot/Polaroid" unique_id=1536471634]
+[node name="Player Tag" type="ColorRect" parent="Fotomaton Camera/Camera HUD/Print Slot/Polaroid" unique_id=1536471634]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -456,7 +435,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 1)
 color = Color(0.41568628, 1, 0.4862745, 1)
 
-[node name="Label" type="Label" parent="Fotomaton Camera/HUD/Print Slot/Polaroid/Player Tag" unique_id=1903924993]
+[node name="Label" type="Label" parent="Fotomaton Camera/Camera HUD/Print Slot/Polaroid/Player Tag" unique_id=1903924993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -477,15 +456,15 @@ poses_array = Array[ExtResource("2_storp")]([ExtResource("3_a6myq"), ExtResource
 character = NodePath("../Character")
 start_interval = 1.0
 speed_curve = SubResource("Curve_vit5a")
-target_pose_image = NodePath("HUD/Target Pose")
-target_pose_label = NodePath("HUD/Target Pose/Target Pose Label")
+target_pose_image = NodePath("Poses HUD/Target Pose")
+target_pose_label = NodePath("Poses HUD/Target Pose/Target Pose Label")
 
 [node name="Current Pose Timer" type="Timer" parent="Poses Manager" unique_id=1370710107]
 wait_time = 1.5
 
-[node name="HUD" type="CanvasLayer" parent="Poses Manager" unique_id=1589586386]
+[node name="Poses HUD" type="CanvasLayer" parent="Poses Manager" unique_id=1589586386]
 
-[node name="Target Pose" type="TextureRect" parent="Poses Manager/HUD" unique_id=1589919926]
+[node name="Target Pose" type="TextureRect" parent="Poses Manager/Poses HUD" unique_id=1589919926]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -496,7 +475,7 @@ pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("8_a6myq")
 expand_mode = 1
 
-[node name="Target Pose Label" type="Label" parent="Poses Manager/HUD/Target Pose" unique_id=1273718114]
+[node name="Target Pose Label" type="Label" parent="Poses Manager/Poses HUD/Target Pose" unique_id=1273718114]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -524,43 +503,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1261060668]
-
-[node name="UI Root" type="Control" parent="CanvasLayer" unique_id=1727986352]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Points Controller" type="VBoxContainer" parent="CanvasLayer/UI Root" unique_id=1333427269 node_paths=PackedStringArray("players_labels")]
-layout_mode = 1
-offset_right = 141.0
-offset_bottom = 180.0
-script = ExtResource("3_emk4p")
-players_labels = [NodePath("P1 Label"), NodePath("P2 Label"), NodePath("P3 Label"), NodePath("P4 Label")]
-
-[node name="P1 Label" type="Label" parent="CanvasLayer/UI Root/Points Controller" unique_id=218236158]
-layout_mode = 2
-text = "P1: X"
-label_settings = SubResource("LabelSettings_ty0te")
-
-[node name="P2 Label" type="Label" parent="CanvasLayer/UI Root/Points Controller" unique_id=848815975]
-layout_mode = 2
-text = "P2: X"
-label_settings = SubResource("LabelSettings_ty0te")
-
-[node name="P3 Label" type="Label" parent="CanvasLayer/UI Root/Points Controller" unique_id=269614515]
-layout_mode = 2
-text = "P3: X"
-label_settings = SubResource("LabelSettings_ty0te")
-
-[node name="P4 Label" type="Label" parent="CanvasLayer/UI Root/Points Controller" unique_id=414265801]
-layout_mode = 2
-text = "P4: X"
-label_settings = SubResource("LabelSettings_ty0te")
 
 [node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023]
 transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.7397552)
@@ -594,3 +536,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.386356, 3.9697661, 0)
 material_override = SubResource("StandardMaterial3D_bn5ri")
 material_overlay = SubResource("ShaderMaterial_k5oav")
 mesh = SubResource("CapsuleMesh_225sx")
+
+[connection signal="started" from="." to="Fotomaton Camera/Camera HUD/Camera Lens" method="_on_fotomaton_minigame_started"]

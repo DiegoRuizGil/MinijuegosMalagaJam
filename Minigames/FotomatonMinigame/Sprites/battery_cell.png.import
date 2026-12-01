@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mpqdrobkdwnb"
-path.s3tc="res://.godot/imported/surprise_cat.jpg-783f317c429651183b5c50fc30d0af40.s3tc.ctex"
+uid="uid://dmbs3k8fqe5x8"
+path="res://.godot/imported/battery_cell.png-450c0b58339892a264382d91770f4f43.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Images/surprise_cat.jpg"
-dest_files=["res://.godot/imported/surprise_cat.jpg-783f317c429651183b5c50fc30d0af40.s3tc.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/battery_cell.png"
+dest_files=["res://.godot/imported/battery_cell.png-450c0b58339892a264382d91770f4f43.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

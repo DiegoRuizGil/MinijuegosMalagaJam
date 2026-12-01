@@ -1,20 +1,27 @@
 extends MinigameBase
 
 @export var minigame_timer: Timer
-@export var player_points: FotoMatonPoints
 @export var fotomaton_camera: FotomatonCamera
 @export var poses_manager: PosesManager
-@export var canvas_layer: CanvasLayer
+@export var ui_canvas: Array[CanvasLayer]
+
+var _player_points := FotoMatonPoints.new()
+
+signal started(tweens: Array[Tween])
 
 
 func _ready() -> void:
-	canvas_layer.visible = false
+	_set_ui_visible(false)
 	minigame_timer.timeout.connect(func(): game_ended())
 
 
 func OnMinigameStarted() -> void:
+	_set_ui_visible(true)
+	var tweens: Array[Tween] = []
+	started.emit(tweens)
+	await _wait_tweens(tweens)
+	
 	poses_manager.start()
-	canvas_layer.visible = true
 	minigame_timer.start()
 
 
@@ -26,16 +33,30 @@ func OnPlayerPressed(playerId: int) -> void:
 
 
 func game_ended() -> void:
-	var winners: Array[int] = player_points.get_winners_id()
+	var winners: Array[int] = _player_points.get_winners_id()
 	for id in winners:
 		ScoreManager.AddVictoryToPlayer(id)
 	
+	_set_ui_visible(false)
 	StopMinigame()
 	await get_tree().create_timer(1).timeout
 	TransitionToNextMinigame()
+	
+	print("[fotomaton] points: " + ", ".join(_player_points.points))
 
 
 func _score_point(player_id: int) -> void:
 	await fotomaton_camera.print_photo(player_id)
-	player_points.add_point(player_id)
+	_player_points.add_point(player_id)
 	poses_manager.select_next_target_pose()
+
+
+func _set_ui_visible(value: bool) -> void:
+	for canvas in ui_canvas:
+		canvas.visible = value
+
+
+func _wait_tweens(tweens: Array[Tween]) -> void:
+	for t in tweens:
+		if t and t.is_running():
+			await t.finished
