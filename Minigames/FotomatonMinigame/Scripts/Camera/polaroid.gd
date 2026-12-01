@@ -1,4 +1,4 @@
-extends ColorRect
+extends TextureRect
 class_name Polaroid
 
 @export var photo: TextureRect
