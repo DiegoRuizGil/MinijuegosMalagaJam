@@ -16,9 +16,9 @@
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="8_djisr"]
 [ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/Camera/camera_lens.gd" id="9_qm1a7"]
 [ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_awpip"]
-[ext_resource type="Texture2D" uid="uid://b658jj2qsvfra" path="res://Minigames/FotomatonMinigame/Sprites/battery.png" id="10_tn6ve"]
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="11_0si0a"]
 [ext_resource type="Texture2D" uid="uid://bkhuwe7afwu2k" path="res://Minigames/FotomatonMinigame/Sprites/crosshair-080.png" id="11_nbash"]
+[ext_resource type="Texture2D" uid="uid://dmbs3k8fqe5x8" path="res://Minigames/FotomatonMinigame/Sprites/battery_cell.png" id="11_uq6gl"]
 [ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/Camera/print_slot.gd" id="14_5ysns"]
 [ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Sprites/sleepy_cat.jpg" id="14_leudu"]
 [ext_resource type="Texture2D" uid="uid://mpqdrobkdwnb" path="res://Minigames/FotomatonMinigame/Sprites/surprise_cat.jpg" id="15_34hid"]
@@ -189,9 +189,9 @@ minigameData = ExtResource("2_5c2be")
 
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
 script = ExtResource("3_ncjo6")
-sfx_collection = Dictionary[String, AudioStream]({
-"battery": ExtResource("5_uq6gl"),
-"take_photo": ExtResource("4_3kwht")
+sfx_collection = Dictionary[StringName, AudioStream]({
+&"battery": ExtResource("5_uq6gl"),
+&"take_photo": ExtResource("4_3kwht")
 })
 
 [node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
@@ -266,46 +266,47 @@ offset_bottom = -33.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
+theme_override_constants/separation = -20
 
 [node name="Slot" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1370157776]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
 [node name="Battery Sprite 1" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot" unique_id=1327288656]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("10_tn6ve")
+texture = ExtResource("11_uq6gl")
 
 [node name="Slot2" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1566799752]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
 [node name="Battery Sprite 2" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot2" unique_id=1530944665]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("10_tn6ve")
+texture = ExtResource("11_uq6gl")
 
 [node name="Slot3" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=400445404]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
 [node name="Battery Sprite 3" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot3" unique_id=849509479]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("10_tn6ve")
+texture = ExtResource("11_uq6gl")
 
 [node name="Slot4" type="Control" parent="Fotomaton Camera/Camera HUD/Battery/Cells" unique_id=1645475690]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
 [node name="Battery Sprite 4" type="TextureRect" parent="Fotomaton Camera/Camera HUD/Battery/Cells/Slot4" unique_id=1446454808]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("10_tn6ve")
+texture = ExtResource("11_uq6gl")
 
 [node name="Cooldown" type="Timer" parent="Fotomaton Camera/Camera HUD/Battery" unique_id=1912173156]
 one_shot = true
@@ -329,6 +330,8 @@ flash = NodePath("../Flash")
 audio_manager = NodePath("../../../Audio Manager")
 corners = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL")]
 shoot_duration = 0.1
+corner_delay = 0.25
+corner_duration = 0.5
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
 
@@ -543,4 +546,5 @@ material_override = SubResource("StandardMaterial3D_bn5ri")
 material_overlay = SubResource("ShaderMaterial_k5oav")
 mesh = SubResource("CapsuleMesh_225sx")
 
+[connection signal="started" from="." to="Fotomaton Camera/Camera HUD/Battery" method="_on_fotomaton_minigame_started"]
 [connection signal="started" from="." to="Fotomaton Camera/Camera HUD/Camera Lens" method="_on_fotomaton_minigame_started"]

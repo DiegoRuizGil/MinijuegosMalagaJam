@@ -14,7 +14,7 @@ class_name Battery
 
 signal charged
 
-var _jump_tweens: Array[Tween] = []
+var _jump_tween: Tween
 
 const BATTERY_SFX := &"battery"
 
@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 	var filled := progress * sprites.size()
 	for i in sprites.size():
 		var t := clampf(filled - i, 0.0, 1.0)
-		#sprites[i].modulate = empty_color.lerp(Color.WHITE, t)
 		sprites[i].modulate = Color.WHITE if t > 0 else empty_color
 
 
@@ -51,24 +50,30 @@ func _on_cooldown_finished() -> void:
 	charged.emit()
 
 
-func _play_ready_wave() -> void:
+func _play_ready_wave() -> Tween:
 	_stop_jumps()
-	for i in sprites.size():
-		var sprite := sprites[i]
-		var tween := create_tween()
-		
-		tween.tween_interval(i * jump_up_time)
-		tween.tween_property(sprite, "position:y", -jump_height, jump_up_time) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.tween_property(sprite, "position:y", 0.0, jump_up_time) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		_jump_tweens.append(tween)
+	_jump_tween = create_tween().set_parallel() \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	var delay := 0.0
+	for sprite in sprites:
+		delay += jump_up_time
+		_jump_tween.tween_property(sprite, "position:y", -jump_height, jump_up_time)
+		_jump_tween.tween_property(sprite, "position:y", 0.0, jump_up_time) \
+			.set_delay(delay)
+	
+	return _jump_tween
 
 
 func _stop_jumps() -> void:
-	for tween in _jump_tweens:
-		if tween.is_valid():
-			tween.kill()
-	_jump_tweens.clear()
+	if _jump_tween and _jump_tween.is_valid():
+		_jump_tween.kill()
+	
 	for sprite in sprites:
 		sprite.position.y = 0.0
+
+
+# FotomatonMinigame.started signal
+func _on_fotomaton_minigame_started(tweens: Array[Tween]) -> void:
+	var t := _play_ready_wave()
+	tweens.append(t)
