@@ -31,7 +31,10 @@
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="23_pjw1q"]
 [ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Sprites/pngwing.com.png" id="24_3kwht"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="24_kxi6y"]
+[ext_resource type="Script" uid="uid://cg2plflsjsash" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_main_camera.gd" id="28_0u3p0"]
+[ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_225sx"]
 [ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="29_vit5a"]
+[ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/fill-image.png" id="30_0u3p0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
 atlas = ExtResource("11_nbash")
@@ -179,10 +182,11 @@ shader_parameter/thickness = 0.02999999932944
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
-[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "poses_manager", "ui_canvas")]
+[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "main_camera", "poses_manager", "ui_canvas")]
 script = ExtResource("1_o28q0")
 minigame_timer = NodePath("Minigame Timer")
 fotomaton_camera = NodePath("Fotomaton Camera")
+main_camera = NodePath("Main Camera")
 poses_manager = NodePath("Poses Manager")
 ui_canvas = [NodePath("Minigame Timer/Timer HUD"), NodePath("Fotomaton Camera/Camera HUD"), NodePath("Poses Manager/Poses HUD")]
 minigameData = ExtResource("2_5c2be")
@@ -513,11 +517,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023]
-transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.7397552)
+[node name="Markers" type="Node" parent="." unique_id=956739439]
+
+[node name="Characters Marker" type="Marker3D" parent="Markers" unique_id=426615476]
+transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.597422)
+
+[node name="Screen Marker" type="Marker3D" parent="Markers" unique_id=22175564]
+transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
+
+[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect")]
+transform = Transform3D(1, 0, 0, 0, 0.97778326, 0.20961857, 0, -0.20961857, 0.97778326, 0, 4.323, 3.597)
+script = ExtResource("28_0u3p0")
+characters_marker = NodePath("../Markers/Characters Marker")
+screen_marker = NodePath("../Markers/Screen Marker")
+fade_rect = NodePath("CanvasLayer/Fade Texture")
+fade_duration = 0.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Main Camera" unique_id=376344467]
+layer = 10
+
+[node name="Fade Texture" type="TextureRect" parent="Main Camera/CanvasLayer" unique_id=2075172627]
+modulate = Color(0, 0, 0, 1)
+material = ExtResource("29_225sx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("30_0u3p0")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
 transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.5218812, 0.85301816, -0.09739855, -0.8489624, 0.51939994, 0.05762911, 6.8612404, 7.0410347)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1423973447]
+transform = Transform3D(0.99524546, -0.08308275, 0.050830442, -0.09700298, -0.7985281, 0.5940903, -0.008769138, -0.59619635, -0.80279076, 0.05762911, 6.8612404, 10.293841)
 
 [node name="Character" type="Node3D" parent="." unique_id=1104349598 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.579737, -1.6455979)

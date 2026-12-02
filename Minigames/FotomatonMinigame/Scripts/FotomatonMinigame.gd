@@ -2,6 +2,7 @@ extends MinigameBase
 
 @export var minigame_timer: Timer
 @export var fotomaton_camera: FotomatonCamera
+@export var main_camera: FotomatonMainCamera
 @export var poses_manager: PosesManager
 @export var ui_canvas: Array[CanvasLayer]
 
@@ -39,6 +40,7 @@ func game_ended() -> void:
 	
 	_set_ui_visible(false)
 	StopMinigame()
+	await main_camera.move_to(FotomatonMainCamera.View.SCREEN)
 	await get_tree().create_timer(1).timeout
 	TransitionToNextMinigame()
 	
