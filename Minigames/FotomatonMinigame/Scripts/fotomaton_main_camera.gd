@@ -12,7 +12,7 @@ enum View { CHARACTERS, SCREEN }
 @export var fade_duration := 0.1
 
 @export_category("Screen Effects")
-@export var fish_eye: ColorRect
+@export var screen_effects: FotomatonScreenEffects
 
 var _fade_tween: Tween
 
@@ -60,6 +60,6 @@ func _tween_fade(target: float, duration: float) -> Tween:
 func _set_visual_effects(view: View) -> void:
 	match view:
 		View.CHARACTERS:
-			fish_eye.visible = true
+			screen_effects.enable_effect(&"fish_eye")
 		View.SCREEN:
-			fish_eye.visible = false
+			screen_effects.disable_effect(&"fish_eye")

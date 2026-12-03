@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqjwcstl6q2rv"]
 
-[ext_resource type="Script" uid="uid://mrfg7vrjsugi" path="res://Minigames/FotomatonMinigame/Scripts/Winners/fotomaton_winner_screen.gd" id="1_lg5hm"]
+[ext_resource type="Script" uid="uid://mrfg7vrjsugi" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winner_screen.gd" id="1_lg5hm"]
 [ext_resource type="Texture2D" uid="uid://b2mqvfg0rntse" path="res://Minigames/FotomatonMinigame/Sprites/user.png" id="1_xudnd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ty0te"]

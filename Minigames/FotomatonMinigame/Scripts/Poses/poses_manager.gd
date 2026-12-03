@@ -32,7 +32,10 @@ func start() -> void:
 	_schedule_next_pose()
 
 
-func is_desired_pose() -> bool: return _current_pose.name == _target_pose.name
+func is_desired_pose() -> bool:
+	if !_current_pose or !_target_pose:
+		return false
+	return _current_pose.name == _target_pose.name
 
 
 func select_next_target_pose() -> void:

@@ -26,9 +26,10 @@
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="24_v5le2"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="25_nln46"]
 [ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="26_58xd8"]
-[ext_resource type="Script" uid="uid://yns6dpg4bfdf" path="res://Minigames/FotomatonMinigame/Scripts/Winners/fotomaton_winners_presenter.gd" id="27_h25le"]
+[ext_resource type="Script" uid="uid://yns6dpg4bfdf" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winners_presenter.gd" id="27_h25le"]
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="27_khtqt"]
 [ext_resource type="Script" uid="uid://cg2plflsjsash" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_main_camera.gd" id="28_4jpol"]
+[ext_resource type="Script" uid="uid://ysb8fset7s32" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_screen_effects.gd" id="28_ak2v0"]
 [ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_27uhs"]
 [ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/fill-image.png" id="30_weu24"]
 [ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="31_hjjel"]
@@ -36,7 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Sprites/happy_cat.jpg" id="33_vidbx"]
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="34_yaku2"]
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/winner_screen.tscn" id="35_3y0c8"]
-[ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/screen_mesh.gd" id="35_30vxo"]
+[ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
 [ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="36_hhlme"]
 [ext_resource type="Material" uid="uid://cart2d11gkyjl" path="res://Minigames/FotomatonMinigame/Materials/crt_material.tres" id="40_crtmat"]
 
@@ -220,6 +221,7 @@ script = ExtResource("6_fpfjd")
 progress_bar = NodePath("Timer HUD/Minigame ProgressBar")
 
 [node name="Timer HUD" type="CanvasLayer" parent="Minigame Timer" unique_id=684974646]
+layer = 10
 
 [node name="Minigame ProgressBar" type="ProgressBar" parent="Minigame Timer/Timer HUD" unique_id=270788479]
 offset_top = 248.0
@@ -244,6 +246,7 @@ photo_camera = NodePath("Photo Camera")
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
 
 [node name="Camera HUD" type="CanvasLayer" parent="Fotomaton Camera" unique_id=85036732]
+layer = 10
 
 [node name="Flash" type="ColorRect" parent="Fotomaton Camera/Camera HUD" unique_id=490739166]
 z_index = -1
@@ -491,6 +494,7 @@ target_pose_label = NodePath("Poses HUD/Target Pose/Target Pose Label")
 wait_time = 1.5
 
 [node name="Poses HUD" type="CanvasLayer" parent="Poses Manager" unique_id=1589586386]
+layer = 10
 
 [node name="Target Pose" type="TextureRect" parent="Poses Manager/Poses HUD" unique_id=1589919926]
 anchors_preset = 2
@@ -520,8 +524,12 @@ script = ExtResource("27_h25le")
 main_camera = NodePath("../Main Camera")
 winner_screen = NodePath("../fotomaton_fake/Screen Viewport/Winner Screen")
 
-[node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301]
-layer = 0
+[node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301 node_paths=PackedStringArray("effects")]
+layer = -10
+script = ExtResource("28_ak2v0")
+effects = {
+&"fish_eye": NodePath("Fish Eye")
+}
 
 [node name="Fish Eye" type="ColorRect" parent="Screen Effects Layer" unique_id=132297276]
 material = SubResource("ShaderMaterial_pjw1q")
@@ -539,17 +547,17 @@ transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.977
 [node name="Screen Marker" type="Marker3D" parent="Markers" unique_id=22175564]
 transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
 
-[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "fish_eye")]
+[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "screen_effects")]
 transform = Transform3D(1, 0, 0, 0, 0.97778326, 0.20961857, 0, -0.20961857, 0.97778326, 0, 4.323, 3.597)
 script = ExtResource("28_4jpol")
 characters_marker = NodePath("../Markers/Characters Marker")
 screen_marker = NodePath("../Markers/Screen Marker")
 fade_rect = NodePath("CanvasLayer/Fade Texture")
 fade_duration = 0.5
-fish_eye = NodePath("../Screen Effects Layer/Fish Eye")
+screen_effects = NodePath("../Screen Effects Layer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Main Camera" unique_id=376344467]
-layer = 10
+layer = 20
 
 [node name="Fade Texture" type="TextureRect" parent="Main Camera/CanvasLayer" unique_id=2075172627]
 modulate = Color(0, 0, 0, 1)
@@ -593,7 +601,6 @@ transform = Transform3D(-5.7867844e-08, 0, 1, 0, 2.0966072, 0, -1.323862, 0, -4.
 material_override = SubResource("StandardMaterial3D_30vxo")
 mesh = SubResource("QuadMesh_w4mfu")
 script = ExtResource("35_30vxo")
-pixel_height = null
 
 [node name="Screen Viewport" type="SubViewport" parent="fotomaton_fake" unique_id=2047367209]
 disable_3d = true
