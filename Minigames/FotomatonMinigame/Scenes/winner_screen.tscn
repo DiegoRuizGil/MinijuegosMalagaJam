@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dqjwcstl6q2rv"]
+
+[ext_resource type="Script" uid="uid://mrfg7vrjsugi" path="res://Minigames/FotomatonMinigame/Scripts/Winners/fotomaton_winner_screen.gd" id="1_lg5hm"]
+[ext_resource type="Texture2D" uid="uid://b2mqvfg0rntse" path="res://Minigames/FotomatonMinigame/Sprites/user.png" id="1_xudnd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+font_size = 50
+
+[node name="Winner Screen" type="Control" unique_id=2111175678]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 505.0
+offset_bottom = 800.0
+script = ExtResource("1_lg5hm")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1316453626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15686275, 0.40392157, 0.7490196, 1)
+
+[node name="Content" type="Control" parent="Background" unique_id=1710122679]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="User Icon" type="TextureRect" parent="Background/Content" unique_id=1801536574]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 133.0
+offset_top = 113.0
+offset_right = 333.0
+offset_bottom = 313.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+texture = ExtResource("1_xudnd")
+
+[node name="WinnerLabel" type="Label" parent="Background/Content" unique_id=1972932254]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 368.5
+offset_right = 465.0
+offset_bottom = 448.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAYER X"
+label_settings = SubResource("LabelSettings_ty0te")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="ColorRect" parent="Background/Content" unique_id=122677095]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 192.5
+offset_top = 340.0
+offset_right = 272.5
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(1, 0.2509804, 1, 1)
+
+[node name="TL" type="ColorRect" parent="Background/Content" unique_id=242125429]
+visible = false
+layout_mode = 1
+offset_right = 80.0
+offset_bottom = 80.0
+color = Color(1, 0.2509804, 1, 1)
+
+[node name="TR" type="ColorRect" parent="Background/Content" unique_id=905773301]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 385.0
+offset_right = 465.0
+offset_bottom = 80.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+color = Color(1, 0.2509804, 1, 1)
+
+[node name="BR" type="ColorRect" parent="Background/Content" unique_id=321785641]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 385.0
+offset_top = 680.0
+offset_right = 465.0
+offset_bottom = 760.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+color = Color(1, 0.2509804, 1, 1)
+
+[node name="BL" type="ColorRect" parent="Background/Content" unique_id=150105255]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 680.0
+offset_right = 80.0
+offset_bottom = 760.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+color = Color(1, 0.2509804, 1, 1)

@@ -1,6 +1,6 @@
 class_name FotoMatonPoints
 
-var points: Array[int] = [0,0,0,0]
+var points := [0,0,0,0]
 
 
 func _ready() -> void:
@@ -18,7 +18,7 @@ func get_winners_id() -> Array[int]:
 	var max_value: int = points.max()
 	
 	for id in points.size():
-		if points[id] >= max_value:
+		if points[id] >= max_value and points[id] > 0:
 			winners.append(id)
 	
 	return winners
