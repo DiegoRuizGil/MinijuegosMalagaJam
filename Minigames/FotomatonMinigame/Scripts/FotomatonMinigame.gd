@@ -6,13 +6,15 @@ extends MinigameBase
 @export var poses_manager: PosesManager
 @export var ui_canvas: Array[CanvasLayer]
 
-var _player_points := FotoMatonPoints.new()
-
 signal started(tweens: Array[Tween])
+
+var _player_points := FotoMatonPoints.new()
+var _process_player_input: bool
 
 
 func _ready() -> void:
 	_set_ui_visible(false)
+	_process_player_input = false
 	minigame_timer.timeout.connect(func(): game_ended())
 
 
@@ -22,11 +24,14 @@ func OnMinigameStarted() -> void:
 	started.emit(tweens)
 	await _wait_tweens(tweens)
 	
+	_process_player_input = true
 	poses_manager.start()
 	minigame_timer.start()
 
 
 func OnPlayerPressed(playerId: int) -> void:
+	if !_process_player_input: return
+	
 	if fotomaton_camera.is_charged():
 		fotomaton_camera.take_photo()
 		if poses_manager.is_desired_pose():
