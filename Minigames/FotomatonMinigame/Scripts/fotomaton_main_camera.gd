@@ -11,12 +11,23 @@ enum View { CHARACTERS, SCREEN }
 @export var fade_rect: CanvasItem
 @export var fade_duration := 0.1
 
+@export_category("Screen Effects")
+@export var fish_eye: ColorRect
+
 var _fade_tween: Tween
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed() and !event.is_echo():
+		match event.keycode:
+			KEY_1: move_to(View.CHARACTERS)
+			KEY_2: move_to(View.SCREEN)
 
 
 func move_to(view: View) -> void:
 	await fade_in(fade_duration).finished
 	global_transform = _get_marker(view).global_transform
+	_set_visual_effects(view)
 	await fade_out(fade_duration).finished
 
 
@@ -44,3 +55,11 @@ func _tween_fade(target: float, duration: float) -> Tween:
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	return _fade_tween
+
+
+func _set_visual_effects(view: View) -> void:
+	match view:
+		View.CHARACTERS:
+			fish_eye.visible = true
+		View.SCREEN:
+			fish_eye.visible = false

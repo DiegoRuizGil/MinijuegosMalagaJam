@@ -40,7 +40,7 @@ func game_ended() -> void:
 	
 	_set_ui_visible(false)
 	StopMinigame()
-	await _show_winners(winners)
+	await winners_presenter.show_winners(winners)
 	TransitionToNextMinigame()
 	
 	print("[fotomaton] points: " + ", ".join(_player_points.points))
@@ -61,9 +61,3 @@ func _wait_tweens(tweens: Array[Tween]) -> void:
 	for t in tweens:
 		if t and t.is_running():
 			await t.finished
-
-
-func _show_winners(winners: Array[int]) -> void:
-	#await main_camera.move_to(FotomatonMainCamera.View.SCREEN)
-	await winners_presenter.show_winners(winners)
-	await get_tree().create_timer(1).timeout

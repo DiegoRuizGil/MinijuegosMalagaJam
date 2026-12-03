@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/screen_mesh.gd" id="35_30vxo"]
 [ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="36_hhlme"]
+[ext_resource type="Material" uid="uid://cart2d11gkyjl" path="res://Minigames/FotomatonMinigame/Materials/crt_material.tres" id="40_crtmat"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
 atlas = ExtResource("13_gk2r0")
@@ -519,17 +520,11 @@ script = ExtResource("27_h25le")
 main_camera = NodePath("../Main Camera")
 winner_screen = NodePath("../fotomaton_fake/Screen Viewport/Winner Screen")
 
-[node name="Screen Effects" type="Control" parent="." unique_id=2021496690]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301]
+layer = 0
 
-[node name="Fish Eye" type="ColorRect" parent="Screen Effects" unique_id=132297276]
+[node name="Fish Eye" type="ColorRect" parent="Screen Effects Layer" unique_id=132297276]
 material = SubResource("ShaderMaterial_pjw1q")
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -544,14 +539,14 @@ transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.977
 [node name="Screen Marker" type="Marker3D" parent="Markers" unique_id=22175564]
 transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
 
-[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect")]
+[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "fish_eye")]
 transform = Transform3D(1, 0, 0, 0, 0.97778326, 0.20961857, 0, -0.20961857, 0.97778326, 0, 4.323, 3.597)
-current = true
 script = ExtResource("28_4jpol")
 characters_marker = NodePath("../Markers/Characters Marker")
 screen_marker = NodePath("../Markers/Screen Marker")
 fade_rect = NodePath("CanvasLayer/Fade Texture")
 fade_duration = 0.5
+fish_eye = NodePath("../Screen Effects Layer/Fish Eye")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Main Camera" unique_id=376344467]
 layer = 10
@@ -593,13 +588,12 @@ libraries/ = SubResource("AnimationLibrary_kxi6y")
 [node name="fotomaton_fake" parent="." unique_id=882490631 instance=ExtResource("34_yaku2")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.4587107, 0, 0)
 
-[node name="Screen Mesh" type="MeshInstance3D" parent="fotomaton_fake" unique_id=1956979195 node_paths=PackedStringArray("viewport")]
+[node name="Screen Mesh" type="MeshInstance3D" parent="fotomaton_fake" unique_id=1956979195]
 transform = Transform3D(-5.7867844e-08, 0, 1, 0, 2.0966072, 0, -1.323862, 0, -4.371139e-08, -4.103631, 4.206217, -4.347194)
 material_override = SubResource("StandardMaterial3D_30vxo")
 mesh = SubResource("QuadMesh_w4mfu")
 script = ExtResource("35_30vxo")
-viewport = NodePath("../Screen Viewport")
-pixel_height = 800
+pixel_height = null
 
 [node name="Screen Viewport" type="SubViewport" parent="fotomaton_fake" unique_id=2047367209]
 disable_3d = true
@@ -607,6 +601,14 @@ size = Vector2i(505, 800)
 render_target_update_mode = 4
 
 [node name="Winner Screen" parent="fotomaton_fake/Screen Viewport" unique_id=2111175678 instance=ExtResource("35_3y0c8")]
+
+[node name="ColorRect" type="ColorRect" parent="fotomaton_fake/Screen Viewport" unique_id=272570358]
+material = ExtResource("40_crtmat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=382707131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.386356, 3.9697661, 0)
