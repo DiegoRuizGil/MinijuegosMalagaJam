@@ -41,9 +41,10 @@
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="34_yaku2"]
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
-[ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="36_hhlme"]
 [ext_resource type="Material" uid="uid://cart2d11gkyjl" path="res://Minigames/FotomatonMinigame/Materials/crt_material.tres" id="40_crtmat"]
 [ext_resource type="Material" uid="uid://d0k48sjlksfwc" path="res://Minigames/FotomatonMinigame/Materials/toon_material.tres" id="40_fpfjd"]
+[ext_resource type="Material" uid="uid://cx726u1jgp8wa" path="res://Minigames/FotomatonMinigame/Materials/outline_3d.tres" id="44_ghhv5"]
+[ext_resource type="PackedScene" uid="uid://x1aexw7ranky" path="res://Minigames/FotomatonMinigame/Objects/Character_Runa_Marmor.glb" id="45_ghhv5"]
 
 [sub_resource type="Curve" id="Curve_vit5a"]
 _data = [Vector2(0, 0), 0.0, 3.181818, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -204,12 +205,6 @@ texture_filter = 1
 
 [sub_resource type="QuadMesh" id="QuadMesh_w4mfu"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_k5oav"]
-render_priority = 0
-shader = ExtResource("36_hhlme")
-shader_parameter/color = Color(0, 0, 0.21960784, 1)
-shader_parameter/thickness = 0.02999999932944
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
 [node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "ui_canvas")]
@@ -218,7 +213,7 @@ minigame_timer = NodePath("Minigame Timer")
 fotomaton_camera = NodePath("Fotomaton Camera")
 winners_presenter = NodePath("Winners Presenter")
 poses_manager = NodePath("Poses Manager")
-ui_canvas = [NodePath("HUD")]
+ui_canvas = [NodePath("HUD Layer")]
 minigameData = ExtResource("2_30vxo")
 
 [node name="Audio Manager" type="Node" parent="." unique_id=214682934]
@@ -232,20 +227,20 @@ sfx_collection = Dictionary[StringName, AudioStream]({
 wait_time = 20.0
 one_shot = true
 script = ExtResource("6_fpfjd")
-label = NodePath("../HUD/Camera Lens/Timer Label")
+label = NodePath("../HUD Layer/Camera Lens/Timer Label")
 
 [node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
 script = ExtResource("7_0377e")
-battery = NodePath("../HUD/Camera Lens/Battery")
-camera_lens = NodePath("../HUD/Camera Lens")
+battery = NodePath("../HUD Layer/Camera Lens/Battery")
+camera_lens = NodePath("../HUD Layer/Camera Lens")
 photo_viewport = NodePath("Photo Viewport")
-print_slot = NodePath("../HUD/Print Slot")
+print_slot = NodePath("../HUD Layer/Print Slot")
 
 [node name="Photo Viewport" type="SubViewport" parent="Fotomaton Camera" unique_id=195824233 node_paths=PackedStringArray("main_camera", "lens", "photo_camera")]
 render_target_update_mode = 0
 script = ExtResource("8_r8d86")
 main_camera = NodePath("../../Main Camera")
-lens = NodePath("../../HUD/Camera Lens")
+lens = NodePath("../../HUD Layer/Camera Lens")
 photo_camera = NodePath("Photo Camera")
 
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
@@ -259,8 +254,8 @@ poses_array = Array[ExtResource("21_v647w")]([ExtResource("22_708gk"), ExtResour
 character = NodePath("../Character")
 start_interval = 1.0
 speed_curve = SubResource("Curve_vit5a")
-target_pose_image = NodePath("../HUD/Target Pose")
-target_pose_label = NodePath("../HUD/Target Pose/Target Pose Label")
+target_pose_image = NodePath("../HUD Layer/Target Pose")
+target_pose_label = NodePath("../HUD Layer/Target Pose/Target Pose Label")
 
 [node name="Current Pose Timer" type="Timer" parent="Poses Manager" unique_id=1370710107]
 wait_time = 1.5
@@ -285,10 +280,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=608410409]
+[node name="HUD Layer" type="CanvasLayer" parent="." unique_id=608410409]
 layer = 10
 
-[node name="Flash" type="ColorRect" parent="HUD" unique_id=490739166]
+[node name="Flash" type="ColorRect" parent="HUD Layer" unique_id=490739166]
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
@@ -300,7 +295,7 @@ color = Color(1, 1, 1, 0)
 script = ExtResource("9_mfb53")
 hold_time = 0.1
 
-[node name="Target Pose" type="TextureRect" parent="HUD" unique_id=1589919926]
+[node name="Target Pose" type="TextureRect" parent="HUD Layer" unique_id=1589919926]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -311,7 +306,7 @@ pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("26_58xd8")
 expand_mode = 1
 
-[node name="Target Pose Label" type="Label" parent="HUD/Target Pose" unique_id=1273718114]
+[node name="Target Pose Label" type="Label" parent="HUD Layer/Target Pose" unique_id=1273718114]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -323,7 +318,7 @@ text = "croquetas"
 label_settings = SubResource("LabelSettings_bn5ri")
 horizontal_alignment = 1
 
-[node name="Camera Lens" type="Control" parent="HUD" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides")]
+[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -345,14 +340,14 @@ shoot_duration = 0.1
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
 
-[node name="TL" type="TextureRect" parent="HUD/Camera Lens" unique_id=132662504]
+[node name="TL" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=132662504]
 material = ExtResource("21_r8d86")
 layout_mode = 1
 offset_right = 80.0
 offset_bottom = 80.0
 texture = SubResource("AtlasTexture_ty0te")
 
-[node name="TR" type="TextureRect" parent="HUD/Camera Lens" unique_id=810126875]
+[node name="TR" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=810126875]
 material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 1
@@ -364,7 +359,7 @@ grow_horizontal = 0
 pivot_offset_ratio = Vector2(1, 0)
 texture = SubResource("AtlasTexture_w4mfu")
 
-[node name="BR" type="TextureRect" parent="HUD/Camera Lens" unique_id=988052709]
+[node name="BR" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=988052709]
 material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 3
@@ -379,7 +374,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 texture = SubResource("AtlasTexture_3ahog")
 
-[node name="BL" type="TextureRect" parent="HUD/Camera Lens" unique_id=1906938931]
+[node name="BL" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=1906938931]
 material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 2
@@ -391,7 +386,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 texture = SubResource("AtlasTexture_bn5ri")
 
-[node name="Dot" type="TextureRect" parent="HUD/Camera Lens" unique_id=1812042967]
+[node name="Dot" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=1812042967]
 material = SubResource("ShaderMaterial_ppd4y")
 layout_mode = 1
 anchors_preset = 8
@@ -409,7 +404,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("23_mfb53")
 expand_mode = 1
 
-[node name="Timer Label" type="Label" parent="HUD/Camera Lens" unique_id=310132840]
+[node name="Timer Label" type="Label" parent="HUD Layer/Camera Lens" unique_id=310132840]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -428,7 +423,7 @@ label_settings = SubResource("LabelSettings_ty0te")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Battery" type="Control" parent="HUD/Camera Lens" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
+[node name="Battery" type="Control" parent="HUD Layer/Camera Lens" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
 layout_mode = 1
 anchors_preset = 0
 offset_left = 19.0
@@ -440,57 +435,57 @@ cooldown_timer = NodePath("Cooldown")
 audio_manager = NodePath("../../../Audio Manager")
 sprites = [NodePath("Cells/Slot/Battery Sprite 1"), NodePath("Cells/Slot2/Battery Sprite 2"), NodePath("Cells/Slot3/Battery Sprite 3"), NodePath("Cells/Slot4/Battery Sprite 4")]
 
-[node name="Cells" type="HBoxContainer" parent="HUD/Camera Lens/Battery" unique_id=114068810]
+[node name="Cells" type="HBoxContainer" parent="HUD Layer/Camera Lens/Battery" unique_id=114068810]
 layout_mode = 1
 offset_right = 200.0
 offset_bottom = 50.0
 pivot_offset_ratio = Vector2(1, 1)
 theme_override_constants/separation = -20
 
-[node name="Slot" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1370157776]
+[node name="Slot" type="Control" parent="HUD Layer/Camera Lens/Battery/Cells" unique_id=1370157776]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
-[node name="Battery Sprite 1" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot" unique_id=1327288656]
+[node name="Battery Sprite 1" type="TextureRect" parent="HUD Layer/Camera Lens/Battery/Cells/Slot" unique_id=1327288656]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("11_dxln6")
 
-[node name="Slot2" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1566799752]
+[node name="Slot2" type="Control" parent="HUD Layer/Camera Lens/Battery/Cells" unique_id=1566799752]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
-[node name="Battery Sprite 2" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot2" unique_id=1530944665]
+[node name="Battery Sprite 2" type="TextureRect" parent="HUD Layer/Camera Lens/Battery/Cells/Slot2" unique_id=1530944665]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("11_dxln6")
 
-[node name="Slot3" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=400445404]
+[node name="Slot3" type="Control" parent="HUD Layer/Camera Lens/Battery/Cells" unique_id=400445404]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
-[node name="Battery Sprite 3" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot3" unique_id=849509479]
+[node name="Battery Sprite 3" type="TextureRect" parent="HUD Layer/Camera Lens/Battery/Cells/Slot3" unique_id=849509479]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("11_dxln6")
 
-[node name="Slot4" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1645475690]
+[node name="Slot4" type="Control" parent="HUD Layer/Camera Lens/Battery/Cells" unique_id=1645475690]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
-[node name="Battery Sprite 4" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot4" unique_id=1446454808]
+[node name="Battery Sprite 4" type="TextureRect" parent="HUD Layer/Camera Lens/Battery/Cells/Slot4" unique_id=1446454808]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("11_dxln6")
 
-[node name="Cooldown" type="Timer" parent="HUD/Camera Lens/Battery" unique_id=1912173156]
+[node name="Cooldown" type="Timer" parent="HUD Layer/Camera Lens/Battery" unique_id=1912173156]
 one_shot = true
 
-[node name="Print Slot" type="Control" parent="HUD" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
+[node name="Print Slot" type="Control" parent="HUD Layer" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -506,7 +501,7 @@ vertical_pos = 100.0
 wait_before_disappearing = 0.5
 disappear_time = 0.25
 
-[node name="Polaroid" type="TextureRect" parent="HUD/Print Slot" unique_id=1323892106 node_paths=PackedStringArray("photo", "player_tag", "player_label")]
+[node name="Polaroid" type="TextureRect" parent="HUD Layer/Print Slot" unique_id=1323892106 node_paths=PackedStringArray("photo", "player_tag", "player_label")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -526,7 +521,7 @@ photo = NodePath("Photo")
 player_tag = NodePath("Player Tag")
 player_label = NodePath("Player Tag/Label")
 
-[node name="Photo" type="TextureRect" parent="HUD/Print Slot/Polaroid" unique_id=268336629]
+[node name="Photo" type="TextureRect" parent="HUD Layer/Print Slot/Polaroid" unique_id=268336629]
 material = SubResource("ShaderMaterial_kxi6y")
 layout_mode = 1
 anchors_preset = 5
@@ -541,7 +536,7 @@ pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("19_xuoq8")
 expand_mode = 1
 
-[node name="Player Tag" type="ColorRect" parent="HUD/Print Slot/Polaroid" unique_id=1536471634]
+[node name="Player Tag" type="ColorRect" parent="HUD Layer/Print Slot/Polaroid" unique_id=1536471634]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -557,7 +552,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 1)
 color = Color(0.41568628, 1, 0.4862745, 1)
 
-[node name="Label" type="Label" parent="HUD/Print Slot/Polaroid/Player Tag" unique_id=1903924993]
+[node name="Label" type="Label" parent="HUD Layer/Print Slot/Polaroid/Player Tag" unique_id=1903924993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -569,19 +564,11 @@ label_settings = SubResource("LabelSettings_w4mfu")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Markers" type="Node" parent="." unique_id=956739439]
-
-[node name="Characters Marker" type="Marker3D" parent="Markers" unique_id=426615476]
-transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.597422)
-
-[node name="Screen Marker" type="Marker3D" parent="Markers" unique_id=22175564]
-transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
-
 [node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "screen_effects")]
 transform = Transform3D(1, 0, 0, 0, 0.97778326, 0.20961857, 0, -0.20961857, 0.97778326, 0, 4.323, 3.597)
 script = ExtResource("28_4jpol")
-characters_marker = NodePath("../Markers/Characters Marker")
-screen_marker = NodePath("../Markers/Screen Marker")
+characters_marker = NodePath("../Camera Markers/Characters Marker")
+screen_marker = NodePath("../Camera Markers/Screen Marker")
 fade_rect = NodePath("CanvasLayer/Fade Texture")
 fade_duration = 0.5
 screen_effects = NodePath("../Screen Effects Layer")
@@ -604,6 +591,14 @@ transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.52
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1423973447]
 transform = Transform3D(0.99524546, -0.08308275, 0.050830442, -0.09700298, -0.7985281, 0.5940903, -0.008769138, -0.59619635, -0.80279076, 0.05762911, 6.8612404, 10.293841)
+
+[node name="Camera Markers" type="Node" parent="." unique_id=956739439]
+
+[node name="Characters Marker" type="Marker3D" parent="Camera Markers" unique_id=426615476]
+transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.597422)
+
+[node name="Screen Marker" type="Marker3D" parent="Camera Markers" unique_id=22175564]
+transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
 
 [node name="Character" type="Node3D" parent="." unique_id=1104349598 node_paths=PackedStringArray("anim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.579737, -1.5715067)
@@ -648,10 +643,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=382707131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.386356, 3.9697661, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.385838, 3.1979804, -1.1711494)
 material_override = ExtResource("40_fpfjd")
-material_overlay = SubResource("ShaderMaterial_k5oav")
+material_overlay = ExtResource("44_ghhv5")
 mesh = SubResource("CapsuleMesh_225sx")
 
-[connection signal="started" from="." to="HUD/Camera Lens/Battery" method="_on_fotomaton_minigame_started"]
-[connection signal="started" from="." to="HUD/Camera Lens" method="_on_fotomaton_minigame_started"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1554299786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.290164, 3.9697661, 0.14966345)
+material_override = ExtResource("40_fpfjd")
+material_overlay = ExtResource("44_ghhv5")
+mesh = SubResource("CapsuleMesh_225sx")
+
+[node name="Character_Runa_Marmor" parent="." unique_id=904374829 instance=ExtResource("45_ghhv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.31895, 0, -1.8870392)
+
+[connection signal="started" from="." to="HUD Layer/Camera Lens/Battery" method="_on_fotomaton_minigame_started"]
+[connection signal="started" from="." to="HUD Layer/Camera Lens" method="_on_fotomaton_minigame_started"]

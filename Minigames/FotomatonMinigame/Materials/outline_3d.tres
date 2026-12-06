@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cx726u1jgp8wa"]
+
+[ext_resource type="Shader" uid="uid://d2bdqp5edpctf" path="res://Minigames/FotomatonMinigame/Shaders/outline.gdshader" id="1_ksknw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ksknw")
+shader_parameter/color = Color(0.16862746, 0, 0.54509807, 1)
+shader_parameter/thickness = 0.05

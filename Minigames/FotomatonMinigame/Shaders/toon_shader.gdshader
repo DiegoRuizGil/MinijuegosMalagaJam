@@ -17,6 +17,8 @@ render_mode
 		cull_back;
 	#endif
 
+stencil_mode write, 1;
+
 group_uniforms Toon;
 uniform float     ToonRampOffset:     hint_range(0.0, 1.0) = 0.5;
 uniform float     ToonRampSmoothness: hint_range(0.0, 1.0) = 0.05;
