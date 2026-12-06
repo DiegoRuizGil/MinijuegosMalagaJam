@@ -20,8 +20,11 @@
 [ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="18_jvvej"]
 [ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Sprites/sleepy_cat.jpg" id="19_xuoq8"]
 [ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="20_8b5tf"]
+[ext_resource type="Material" uid="uid://dcim1cwkpvp7h" path="res://Minigames/FotomatonMinigame/Materials/2d_outline_material.tres" id="21_r8d86"]
 [ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="21_v647w"]
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="22_708gk"]
+[ext_resource type="Shader" uid="uid://bbgu342hrdbdw" path="res://Minigames/FotomatonMinigame/Shaders/2d_outline.gdshader" id="23_ghhv5"]
+[ext_resource type="Texture2D" uid="uid://cnd47ep3we217" path="res://Minigames/FotomatonMinigame/Sprites/white-circle.svg" id="23_mfb53"]
 [ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="23_nem7v"]
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="24_v5le2"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="25_nln46"]
@@ -57,19 +60,31 @@ outline_size = 10
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
 atlas = ExtResource("13_gk2r0")
-region = Rect2(15, 15, 54, 54)
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w4mfu"]
 atlas = ExtResource("13_gk2r0")
-region = Rect2(79, 15, 54, 54)
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ahog"]
 atlas = ExtResource("13_gk2r0")
-region = Rect2(79, 79, 54, 54)
+region = Rect2(64, 64, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bn5ri"]
 atlas = ExtResource("13_gk2r0")
-region = Rect2(15, 79, 54, 54)
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppd4y"]
+shader = ExtResource("23_ghhv5")
+shader_parameter/allow_out_of_bounds = false
+shader_parameter/outline_thickness = 14.0
+shader_parameter/outline_gap = 0.0
+shader_parameter/outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+font_size = 40
+outline_size = 10
+outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
 shader = ExtResource("18_jvvej")
@@ -213,15 +228,15 @@ sfx_collection = Dictionary[StringName, AudioStream]({
 &"take_photo": ExtResource("5_ak2v0")
 })
 
-[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("progress_bar")]
+[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("label")]
 wait_time = 20.0
 one_shot = true
 script = ExtResource("6_fpfjd")
-progress_bar = NodePath("../HUD/Minigame ProgressBar")
+label = NodePath("../HUD/Camera Lens/Timer Label")
 
 [node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
 script = ExtResource("7_0377e")
-battery = NodePath("../HUD/Battery")
+battery = NodePath("../HUD/Camera Lens/Battery")
 camera_lens = NodePath("../HUD/Camera Lens")
 photo_viewport = NodePath("Photo Viewport")
 print_slot = NodePath("../HUD/Print Slot")
@@ -273,6 +288,18 @@ grow_vertical = 2
 [node name="HUD" type="CanvasLayer" parent="." unique_id=608410409]
 layer = 10
 
+[node name="Flash" type="ColorRect" parent="HUD" unique_id=490739166]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("9_mfb53")
+hold_time = 0.1
+
 [node name="Target Pose" type="TextureRect" parent="HUD" unique_id=1589919926]
 anchors_preset = 2
 anchor_top = 1.0
@@ -296,98 +323,7 @@ text = "croquetas"
 label_settings = SubResource("LabelSettings_bn5ri")
 horizontal_alignment = 1
 
-[node name="Minigame ProgressBar" type="ProgressBar" parent="HUD" unique_id=270788479]
-offset_top = 248.0
-offset_right = 283.0
-offset_bottom = 298.0
-max_value = 1.0
-
-[node name="Flash" type="ColorRect" parent="HUD" unique_id=490739166]
-z_index = -1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0)
-script = ExtResource("9_mfb53")
-hold_time = 0.1
-
-[node name="Battery" type="Control" parent="HUD" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
-layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 0
-grow_vertical = 0
-script = ExtResource("10_ghhv5")
-cooldown_timer = NodePath("Cooldown")
-audio_manager = NodePath("../../Audio Manager")
-sprites = [NodePath("Cells/Slot/Battery Sprite 1"), NodePath("Cells/Slot2/Battery Sprite 2"), NodePath("Cells/Slot3/Battery Sprite 3"), NodePath("Cells/Slot4/Battery Sprite 4")]
-
-[node name="Cells" type="HBoxContainer" parent="HUD/Battery" unique_id=114068810]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -211.0
-offset_top = -73.0
-offset_right = -39.0
-offset_bottom = -33.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-theme_override_constants/separation = -20
-
-[node name="Slot" type="Control" parent="HUD/Battery/Cells" unique_id=1370157776]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="Battery Sprite 1" type="TextureRect" parent="HUD/Battery/Cells/Slot" unique_id=1327288656]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("11_dxln6")
-
-[node name="Slot2" type="Control" parent="HUD/Battery/Cells" unique_id=1566799752]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="Battery Sprite 2" type="TextureRect" parent="HUD/Battery/Cells/Slot2" unique_id=1530944665]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("11_dxln6")
-
-[node name="Slot3" type="Control" parent="HUD/Battery/Cells" unique_id=400445404]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="Battery Sprite 3" type="TextureRect" parent="HUD/Battery/Cells/Slot3" unique_id=849509479]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("11_dxln6")
-
-[node name="Slot4" type="Control" parent="HUD/Battery/Cells" unique_id=1645475690]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="Battery Sprite 4" type="TextureRect" parent="HUD/Battery/Cells/Slot4" unique_id=1446454808]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("11_dxln6")
-
-[node name="Cooldown" type="Timer" parent="HUD/Battery" unique_id=1912173156]
-one_shot = true
-
-[node name="Camera Lens" type="Control" parent="HUD" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "corners")]
+[node name="Camera Lens" type="Control" parent="HUD" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -404,20 +340,20 @@ pivot_offset = Vector2(480, 270)
 script = ExtResource("12_h3tsv")
 flash = NodePath("../Flash")
 audio_manager = NodePath("../../Audio Manager")
-corners = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL")]
+camera_guides = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL"), NodePath("Dot")]
 shoot_duration = 0.1
-corner_delay = 0.25
-corner_duration = 0.5
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
 
 [node name="TL" type="TextureRect" parent="HUD/Camera Lens" unique_id=132662504]
+material = ExtResource("21_r8d86")
 layout_mode = 1
 offset_right = 80.0
 offset_bottom = 80.0
 texture = SubResource("AtlasTexture_ty0te")
 
 [node name="TR" type="TextureRect" parent="HUD/Camera Lens" unique_id=810126875]
+material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -429,6 +365,7 @@ pivot_offset_ratio = Vector2(1, 0)
 texture = SubResource("AtlasTexture_w4mfu")
 
 [node name="BR" type="TextureRect" parent="HUD/Camera Lens" unique_id=988052709]
+material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -443,6 +380,7 @@ pivot_offset_ratio = Vector2(1, 1)
 texture = SubResource("AtlasTexture_3ahog")
 
 [node name="BL" type="TextureRect" parent="HUD/Camera Lens" unique_id=1906938931]
+material = ExtResource("21_r8d86")
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -452,6 +390,105 @@ offset_right = 80.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 texture = SubResource("AtlasTexture_bn5ri")
+
+[node name="Dot" type="TextureRect" parent="HUD/Camera Lens" unique_id=1812042967]
+material = SubResource("ShaderMaterial_ppd4y")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("23_mfb53")
+expand_mode = 1
+
+[node name="Timer Label" type="Label" parent="HUD/Camera Lens" unique_id=310132840]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -235.0
+offset_top = -75.0
+offset_right = -19.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+text = "00:00:000"
+label_settings = SubResource("LabelSettings_ty0te")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Battery" type="Control" parent="HUD/Camera Lens" unique_id=682186129 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 19.0
+offset_bottom = 21.0
+script = ExtResource("10_ghhv5")
+cooldown_timer = NodePath("Cooldown")
+audio_manager = NodePath("../../../Audio Manager")
+sprites = [NodePath("Cells/Slot/Battery Sprite 1"), NodePath("Cells/Slot2/Battery Sprite 2"), NodePath("Cells/Slot3/Battery Sprite 3"), NodePath("Cells/Slot4/Battery Sprite 4")]
+
+[node name="Cells" type="HBoxContainer" parent="HUD/Camera Lens/Battery" unique_id=114068810]
+layout_mode = 1
+offset_right = 200.0
+offset_bottom = 50.0
+pivot_offset_ratio = Vector2(1, 1)
+theme_override_constants/separation = -20
+
+[node name="Slot" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1370157776]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 1" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot" unique_id=1327288656]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_dxln6")
+
+[node name="Slot2" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1566799752]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 2" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot2" unique_id=1530944665]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_dxln6")
+
+[node name="Slot3" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=400445404]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 3" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot3" unique_id=849509479]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_dxln6")
+
+[node name="Slot4" type="Control" parent="HUD/Camera Lens/Battery/Cells" unique_id=1645475690]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 4" type="TextureRect" parent="HUD/Camera Lens/Battery/Cells/Slot4" unique_id=1446454808]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_dxln6")
+
+[node name="Cooldown" type="Timer" parent="HUD/Camera Lens/Battery" unique_id=1912173156]
+one_shot = true
 
 [node name="Print Slot" type="Control" parent="HUD" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
 layout_mode = 3
@@ -616,5 +653,5 @@ material_override = ExtResource("40_fpfjd")
 material_overlay = SubResource("ShaderMaterial_k5oav")
 mesh = SubResource("CapsuleMesh_225sx")
 
-[connection signal="started" from="." to="HUD/Battery" method="_on_fotomaton_minigame_started"]
+[connection signal="started" from="." to="HUD/Camera Lens/Battery" method="_on_fotomaton_minigame_started"]
 [connection signal="started" from="." to="HUD/Camera Lens" method="_on_fotomaton_minigame_started"]
