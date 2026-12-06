@@ -4,12 +4,12 @@
 
 [resource]
 shader = ExtResource("1_xvwuj")
-shader_parameter/curvature = 0.0
-shader_parameter/corner_radius = 0.0
+shader_parameter/curvature = 0.0430000020425
+shader_parameter/corner_radius = 0.074000003515
 shader_parameter/border_color = Color(0, 0, 0, 1)
-shader_parameter/scanlines = 0.35
-shader_parameter/scanline_size = 5.450000163875
+shader_parameter/scanlines = 0.34000001615
+shader_parameter/scanline_size = 5.8890001847275
 shader_parameter/vignette = 0.222000010545
-shader_parameter/brightness = 1.4230000438425
+shader_parameter/brightness = 1.3000000379999999
 shader_parameter/rgb_mask = false
-shader_parameter/mask_strength = 0.3
+shader_parameter/mask_strength = 0.3770000179075
