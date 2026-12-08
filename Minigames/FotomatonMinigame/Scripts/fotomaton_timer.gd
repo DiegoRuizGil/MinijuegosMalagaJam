@@ -17,5 +17,5 @@ func get_progress() -> float:
 func format_time(time: float) -> String:
 	var minutes := int(time/60) % 60
 	var seconds := int(time) % 60
-	var miliseconds := int((time - int(time)) * 1000.0)
-	return "%02d:%02d:%03d" % [minutes, seconds, miliseconds]
+	var miliseconds := int((time - int(time)) * 100.0)
+	return "%02d:%02d:%02d" % [minutes, seconds, miliseconds]

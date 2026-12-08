@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://clng2276tfi32"]
+
+[ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="1_0w3c4"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_byibi"]
+load_path = "res://.godot/imported/battery_cell.png-450c0b58339892a264382d91770f4f43.ctex"
+
+[node name="Battery" type="Control" unique_id=486941553 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "sprites")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 19.0
+offset_bottom = 21.0
+script = ExtResource("1_0w3c4")
+cooldown_timer = NodePath("Cooldown")
+audio_manager = NodePath("")
+sprites = [NodePath("Cells/Slot/Battery Sprite 1"), NodePath("Cells/Slot2/Battery Sprite 2"), NodePath("Cells/Slot3/Battery Sprite 3"), NodePath("Cells/Slot4/Battery Sprite 4")]
+
+[node name="Cells" type="HBoxContainer" parent="." unique_id=380960610]
+layout_mode = 1
+offset_right = 200.0
+offset_bottom = 50.0
+pivot_offset_ratio = Vector2(1, 1)
+theme_override_constants/separation = -20
+
+[node name="Slot" type="Control" parent="Cells" unique_id=1794366751]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 1" type="TextureRect" parent="Cells/Slot" unique_id=446944110]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CompressedTexture2D_byibi")
+
+[node name="Slot2" type="Control" parent="Cells" unique_id=1611724511]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 2" type="TextureRect" parent="Cells/Slot2" unique_id=140457751]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CompressedTexture2D_byibi")
+
+[node name="Slot3" type="Control" parent="Cells" unique_id=694056320]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 3" type="TextureRect" parent="Cells/Slot3" unique_id=295760490]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CompressedTexture2D_byibi")
+
+[node name="Slot4" type="Control" parent="Cells" unique_id=487638894]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Battery Sprite 4" type="TextureRect" parent="Cells/Slot4" unique_id=1062685335]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CompressedTexture2D_byibi")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=2058415011]
+one_shot = true
