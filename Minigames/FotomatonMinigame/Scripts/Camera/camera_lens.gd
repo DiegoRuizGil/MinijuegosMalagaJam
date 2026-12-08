@@ -8,6 +8,7 @@ class_name CameraLens
 
 @export_category("HUD")
 @export var camera_guides: Array[Control]
+@export var camera_elements: Array[CanvasItem]
 
 @export_category("Tweening")
 @export var shoot_scale: float = 0.85
@@ -26,6 +27,8 @@ const TAKE_PHOTO_SFX := &"take_photo"
 
 func _ready() -> void:
 	for element in camera_guides:
+		element.scale = Vector2.ZERO
+	for element in camera_elements:
 		element.scale = Vector2.ZERO
 
 
@@ -60,6 +63,11 @@ func _on_fotomaton_minigame_started(tweens: Array[Tween]) -> void:
 	_tween = create_tween().set_parallel()
 	for i in camera_guides.size():
 		_tween.tween_property(camera_guides[i], "scale", Vector2.ONE, element_duration) \
+			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT) \
+			.set_delay(i * element_delay)
+	
+	for i in camera_elements.size():
+		_tween.tween_property(camera_elements[i], "scale", Vector2.ONE, element_duration) \
 			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT) \
 			.set_delay(i * element_delay)
 	

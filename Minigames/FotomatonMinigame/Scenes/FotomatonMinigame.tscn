@@ -34,6 +34,7 @@
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="27_khtqt"]
 [ext_resource type="Script" uid="uid://cg2plflsjsash" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_main_camera.gd" id="28_4jpol"]
 [ext_resource type="Script" uid="uid://ysb8fset7s32" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_screen_effects.gd" id="28_ak2v0"]
+[ext_resource type="FontFile" uid="uid://bbgutn0cvjnxk" path="res://Minigames/FotomatonMinigame/Fonts/7segment.ttf" id="28_dxln6"]
 [ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_27uhs"]
 [ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/fill-image.png" id="30_weu24"]
 [ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="31_hjjel"]
@@ -82,9 +83,14 @@ shader_parameter/outline_thickness = 14.0
 shader_parameter/outline_gap = 0.0
 shader_parameter/outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+[sub_resource type="LabelSettings" id="LabelSettings_dxln6"]
+font = ExtResource("28_dxln6")
 font_size = 40
-outline_size = 10
+font_color = Color(0.7121294, 0.7121294, 0.71212935, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+font = ExtResource("28_dxln6")
+font_size = 40
 outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
@@ -227,7 +233,7 @@ sfx_collection = Dictionary[StringName, AudioStream]({
 wait_time = 20.0
 one_shot = true
 script = ExtResource("6_fpfjd")
-label = NodePath("../HUD Layer/Camera Lens/MarginContainer/Content/Timer Label")
+label = NodePath("../HUD Layer/Camera Lens/MarginContainer/Content/Timer Bg/Timer Label")
 
 [node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
 script = ExtResource("7_0377e")
@@ -318,7 +324,7 @@ text = "croquetas"
 label_settings = SubResource("LabelSettings_bn5ri")
 horizontal_alignment = 1
 
-[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides")]
+[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides", "camera_elements")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -336,6 +342,7 @@ script = ExtResource("12_h3tsv")
 flash = NodePath("../Flash")
 audio_manager = NodePath("../../Audio Manager")
 camera_guides = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL"), NodePath("Dot")]
+camera_elements = [NodePath("MarginContainer/Content/Battery"), NodePath("MarginContainer/Content/Timer Bg")]
 shoot_duration = 0.1
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
@@ -488,16 +495,29 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="Timer Label" type="Label" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=310132840]
+[node name="Timer Bg" type="Label" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=763147309]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -170.0
-offset_top = -11.0
-offset_right = 12.0
-offset_bottom = 44.0
+offset_left = -141.0
+offset_top = -6.0
+offset_right = 5.0
+offset_bottom = 49.0
 grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+text = "88:88:88"
+label_settings = SubResource("LabelSettings_dxln6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer Label" type="Label" parent="HUD Layer/Camera Lens/MarginContainer/Content/Timer Bg" unique_id=310132840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset_ratio = Vector2(1, 0)
 text = "00:00:00"
 label_settings = SubResource("LabelSettings_ty0te")
