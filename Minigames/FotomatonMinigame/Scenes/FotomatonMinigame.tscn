@@ -19,6 +19,7 @@
 [ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="18_jvvej"]
 [ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Sprites/sleepy_cat.jpg" id="19_xuoq8"]
 [ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="20_8b5tf"]
+[ext_resource type="Script" uid="uid://84bkumstno1t" path="res://Minigames/FotomatonMinigame/Scripts/Poses/target_pose.gd" id="20_dxln6"]
 [ext_resource type="Material" uid="uid://dcim1cwkpvp7h" path="res://Minigames/FotomatonMinigame/Materials/2d_outline_material.tres" id="21_r8d86"]
 [ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="21_v647w"]
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="22_708gk"]
@@ -28,7 +29,6 @@
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="24_v5le2"]
 [ext_resource type="Texture2D" uid="uid://b35ud4cewuu6c" path="res://Minigames/FotomatonMinigame/Sprites/battery.svg" id="25_mfb53"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="25_nln46"]
-[ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="26_58xd8"]
 [ext_resource type="Texture2D" uid="uid://dilb8cmfqk04v" path="res://Minigames/FotomatonMinigame/Sprites/battery_cell.svg" id="27_ghhv5"]
 [ext_resource type="Script" uid="uid://yns6dpg4bfdf" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winners_presenter.gd" id="27_h25le"]
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="27_khtqt"]
@@ -43,8 +43,8 @@
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="34_yaku2"]
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
-[ext_resource type="Material" uid="uid://cart2d11gkyjl" path="res://Minigames/FotomatonMinigame/Materials/crt_material.tres" id="40_crtmat"]
 [ext_resource type="Material" uid="uid://d0k48sjlksfwc" path="res://Minigames/FotomatonMinigame/Materials/toon_material.tres" id="40_fpfjd"]
+[ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
 [ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/stencil_merge_outline.tres" id="44_mfb53"]
 
 [sub_resource type="Curve" id="Curve_vit5a"]
@@ -55,10 +55,111 @@ point_count = 2
 shader = ExtResource("27_khtqt")
 shader_parameter/effect_amount = 1.40000018525
 
-[sub_resource type="LabelSettings" id="LabelSettings_bn5ri"]
-font_size = 30
-font_color = Color(0, 0, 0, 1)
-outline_size = 10
+[sub_resource type="Shader" id="Shader_ghhv5"]
+code = "shader_type canvas_item;
+
+// CRT Lite (free) by Dimension Almios, MIT licence.
+// Modificado: modo imagen/pantalla e interferencia.
+// use_screen = false: afecta a la textura del nodo (TextureRect).
+// use_screen = true: afecta a la pantalla (ColorRect a pantalla completa).
+
+uniform bool use_screen = false;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+
+uniform float curvature : hint_range(0.0, 0.3) = 0.1;
+uniform float corner_radius : hint_range(0.0, 0.3) = 0.06;
+uniform vec4 border_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+group_uniforms Scanlines;
+uniform float scanlines : hint_range(0.0, 1.0) = 0.35;
+uniform float scanline_size : hint_range(2.0, 8.0) = 3.0;
+group_uniforms Look;
+uniform float vignette : hint_range(0.0, 1.0) = 0.35;
+uniform float brightness : hint_range(0.5, 2.0) = 1.1;
+uniform bool rgb_mask = false;
+uniform float mask_strength : hint_range(0.0, 1.0) = 0.3;
+group_uniforms Interference;
+uniform float interference : hint_range(0.0, 1.0) = 0.0;
+
+varying vec4 node_tint;
+
+float hash(vec2 p) {
+	p = fract(p * vec2(0.1031, 0.1030));
+	p += dot(p, p.yx + 33.33);
+	return fract((p.x + p.y) * p.x);
+}
+
+void vertex() {
+	node_tint = COLOR;
+}
+
+void fragment() {
+	vec2 size_px = use_screen ? 1.0 / SCREEN_PIXEL_SIZE : 1.0 / fwidth(UV);
+	float aspect = size_px.x / size_px.y;
+
+	// curvatura
+	vec2 cc = (use_screen ? SCREEN_UV : UV) * 2.0 - 1.0;
+	vec2 bent = cc + cc * cc.yx * cc.yx * curvature;
+	bent *= 1.0 + curvature * 0.25;
+	vec2 uv = bent * 0.5 + 0.5;
+
+	// esquinas redondeadas
+	vec2 half_size = vec2(aspect, 1.0);
+	vec2 q = abs(bent * half_size) - (half_size - corner_radius);
+	float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner_radius;
+	float inside = clamp(0.5 - d / max(fwidth(d), 1e-5), 0.0, 1.0);
+
+	// desplazamiento de bandas por la interferencia
+	float t = mod(floor(TIME * 24.0), 100.0);
+	float banda = floor(uv.y * 30.0);
+	vec2 uv_signal = uv;
+	uv_signal.x += (hash(vec2(banda, t)) - 0.5) * 0.15 * interference;
+	uv_signal = clamp(uv_signal, 0.0, 1.0);
+
+	vec4 tex;
+	if (use_screen) {
+		tex = vec4(textureLod(screen_tex, uv_signal, 0.0).rgb, 1.0);
+	} else {
+		tex = textureLod(TEXTURE, uv_signal, 0.0);
+	}
+	vec3 col = tex.rgb;
+
+	// ruido gris
+	float ruido = hash(floor(FRAGCOORD.xy / 2.0) + t * 17.0);
+	col = mix(col, vec3(ruido * 0.8 + 0.1), interference);
+
+	// scanlines
+	float s = 0.5 + 0.5 * cos(FRAGCOORD.y / scanline_size * 6.2832);
+	float lum = dot(col, vec3(0.3, 0.59, 0.11));
+	col *= mix(1.0, mix(1.0 - scanlines, 1.0, s), 1.0 - lum * 0.4);
+
+	if (rgb_mask) {
+		float k = mod(floor(FRAGCOORD.x), 3.0);
+		vec3 m = k < 1.0 ? vec3(1.0, 0.7, 0.7) : (k < 2.0 ? vec3(0.7, 1.0, 0.7) : vec3(0.7, 0.7, 1.0));
+		col *= mix(vec3(1.0), m * 1.18, mask_strength);
+	}
+
+	// viñeta, brillo y dither
+	vec2 v = clamp(uv * (1.0 - uv), 0.0, 1.0);
+	col *= mix(1.0, pow(clamp(v.x * v.y * 16.0, 0.0, 1.0), 0.3), vignette);
+	col *= brightness;
+	col += (hash(FRAGCOORD.xy) - 0.5) / 255.0;
+
+	COLOR = mix(border_color, vec4(col, tex.a), inside) * node_tint;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dxln6"]
+shader = SubResource("Shader_ghhv5")
+shader_parameter/use_screen = false
+shader_parameter/curvature = 0.050000002375
+shader_parameter/corner_radius = 0.098000004655
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.35
+shader_parameter/brightness = 1.1
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.3
+shader_parameter/interference = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
 atlas = ExtResource("13_gk2r0")
@@ -211,6 +312,20 @@ texture_filter = 1
 
 [sub_resource type="QuadMesh" id="QuadMesh_w4mfu"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2r0"]
+shader = ExtResource("44_dxln6")
+shader_parameter/use_screen = true
+shader_parameter/curvature = 0.1
+shader_parameter/corner_radius = 0.06
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.35
+shader_parameter/brightness = 1.4270000440325
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.3
+shader_parameter/interference = 0.0
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
 [node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "ui_canvas")]
@@ -251,17 +366,17 @@ photo_camera = NodePath("Photo Camera")
 
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
 
-[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "character", "target_pose_image", "target_pose_label")]
+[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "target_pose_item", "character", "target_pose_image")]
 script = ExtResource("20_8b5tf")
 current_pose_timer = NodePath("Current Pose Timer")
 minigame_timer = NodePath("../Minigame Timer")
+target_pose_item = NodePath("../HUD Layer/Target Pose")
 target_pose_weight = 2.0
 poses_array = Array[ExtResource("21_v647w")]([ExtResource("22_708gk"), ExtResource("23_nem7v"), ExtResource("24_v5le2"), ExtResource("25_nln46")])
 character = NodePath("../Character")
 start_interval = 1.0
 speed_curve = SubResource("Curve_vit5a")
 target_pose_image = NodePath("../HUD Layer/Target Pose")
-target_pose_label = NodePath("../HUD Layer/Target Pose/Target Pose Label")
 
 [node name="Current Pose Timer" type="Timer" parent="Poses Manager" unique_id=1370710107]
 wait_time = 1.5
@@ -301,7 +416,8 @@ color = Color(1, 1, 1, 0)
 script = ExtResource("9_mfb53")
 hold_time = 0.1
 
-[node name="Target Pose" type="TextureRect" parent="HUD Layer" unique_id=1589919926]
+[node name="Target Pose" type="TextureRect" parent="HUD Layer" unique_id=1559282549]
+material = SubResource("ShaderMaterial_dxln6")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -309,20 +425,9 @@ offset_top = -216.0
 offset_right = 384.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
-texture = ExtResource("26_58xd8")
+texture = ExtResource("32_vngng")
 expand_mode = 1
-
-[node name="Target Pose Label" type="Label" parent="HUD Layer/Target Pose" unique_id=1273718114]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "croquetas"
-label_settings = SubResource("LabelSettings_bn5ri")
-horizontal_alignment = 1
+script = ExtResource("20_dxln6")
 
 [node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides", "camera_elements")]
 layout_mode = 3
@@ -673,9 +778,16 @@ size = Vector2i(647, 1024)
 render_target_update_mode = 4
 
 [node name="Winner Screen" parent="fotomaton_fake/Screen Viewport" unique_id=2111175678 instance=ExtResource("35_3y0c8")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="fotomaton_fake/Screen Viewport" unique_id=272570358]
-material = ExtResource("40_crtmat")
+material = SubResource("ShaderMaterial_gk2r0")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

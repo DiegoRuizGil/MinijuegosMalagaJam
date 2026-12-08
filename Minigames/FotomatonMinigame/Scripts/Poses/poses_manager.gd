@@ -3,6 +3,7 @@ class_name PosesManager
 
 @export var current_pose_timer: Timer
 @export var minigame_timer: FotomatonTimer
+@export var target_pose_item: TargetPose
 ## weight / (weight + N - 1)
 @export_range(1.0, 20.0, 0.1) var target_pose_weight := 3.0
 @export var poses_array: Array[PoseInfo]
@@ -15,7 +16,6 @@ class_name PosesManager
 
 @export_category("UI")
 @export var target_pose_image: TextureRect
-@export var target_pose_label: Label
 
 var _target_pose: PoseInfo
 var _current_pose: PoseInfo
@@ -43,8 +43,7 @@ func select_next_target_pose() -> void:
 	if candidates.is_empty():
 		candidates = poses_array
 	_target_pose = candidates[_rng.randi_range(0, candidates.size() - 1)]
-	target_pose_label.text = _target_pose.name
-	target_pose_image.texture = _target_pose.sketch
+	target_pose_item.change(_target_pose.sketch)
 
 
 func _on_pose_timer_timeout() -> void:
