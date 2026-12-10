@@ -5,7 +5,12 @@ class_name FotomatonTimer
 
 
 func _process(_delta: float) -> void:
+	if is_stopped(): return
+	
 	label.text = format_time(time_left)
+	if time_left <= 5.0:
+		var t := (sin(Time.get_ticks_msec() / 1000.0 * TAU * 2) + 1.0) / 2.0
+		label.modulate = Color.RED.lerp(Color(1.0, 0.6, 0.6), t)
 
 
 func get_progress() -> float:

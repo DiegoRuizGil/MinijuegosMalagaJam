@@ -1,20 +1,33 @@
 extends Control
 class_name FotomatonWinnerScreen
 
+@export var grid: GridContainer
+@export var cards: Array[FotomatonWinnerCard]
 
-@onready var _content: Control = $Background/Content
-@onready var _background: ColorRect = $Background
-@onready var _winner_label: Label = $Background/Content/WinnerLabel
+const WINNER_CARD := preload("res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_card.tscn")
 
 
-#func clear() -> void:
-	#_content.visible = false
+func _ready() -> void:
+	_clear_grid()
+	_init_grid()
 
 
 func set_winners(winners: Array[int]) -> void:
-	if winners.size() == 0:
-		_winner_label.text = "Vaya parguelas ..."
-		_background.color = Color.BLACK
-	else:
-		_winner_label.text = "Player " + str(winners[0])
-		_background.color = FotomatonUtils.get_player_complementary_color(winners[0])
+	for i in range(4):
+		var card: FotomatonWinnerCard = grid.get_child(i)
+		if winners.has(i):
+			card.set_as_winner(i)
+		else:
+			card.set_as_loser()
+
+
+func _clear_grid() -> void:
+	for child in grid.get_children():
+		child.queue_free()
+
+
+func _init_grid() -> void:
+	for i in range(4):
+		var card: FotomatonWinnerCard = WINNER_CARD.instantiate()
+		grid.add_child(card)
+		card.set_player(i)

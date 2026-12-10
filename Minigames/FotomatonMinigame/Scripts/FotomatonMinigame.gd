@@ -4,6 +4,7 @@ extends MinigameBase
 @export var fotomaton_camera: FotomatonCamera
 @export var winners_presenter: FotomatonWinnersPresenter
 @export var poses_manager: PosesManager
+@export var audio_manager: FotomatonAudioManager
 @export var ui_canvas: Array[CanvasLayer]
 
 signal started(tweens: Array[Tween])
@@ -24,6 +25,7 @@ func OnMinigameStarted() -> void:
 	started.emit(tweens)
 	await _wait_tweens(tweens)
 	
+	audio_manager.play_music_by_id(&"minigame")
 	_process_player_input = true
 	poses_manager.start()
 	minigame_timer.start()
@@ -45,6 +47,8 @@ func game_ended() -> void:
 	
 	_set_ui_visible(false)
 	StopMinigame()
+	
+	audio_manager.stop_music(0.5)
 	await winners_presenter.show_winners(winners)
 	TransitionToNextMinigame()
 	

@@ -6,7 +6,10 @@
 [ext_resource type="AudioStream" uid="uid://cr2gr0dhlc2bd" path="res://Minigames/FotomatonMinigame/Audio/SFX/battery_0.WAV" id="4_r5205"]
 [ext_resource type="AudioStream" uid="uid://0qc25i2ixkey" path="res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV" id="5_ak2v0"]
 [ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="6_fpfjd"]
+[ext_resource type="AudioStream" uid="uid://bwrkm4lquvcwy" path="res://Minigames/FotomatonMinigame/Audio/Music/47. Easy Victory!.mp3" id="6_gk2r0"]
+[ext_resource type="AudioStream" uid="uid://caayqxgcf3gry" path="res://Minigames/FotomatonMinigame/Audio/Music/48. How Could I Lose.mp3" id="7_15l8i"]
 [ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="7_0377e"]
+[ext_resource type="AudioStream" uid="uid://1cjwg7gcncuf" path="res://Minigames/FotomatonMinigame/Audio/Music/51. Who Came Out On Top.mp3" id="8_15l8i"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="8_r8d86"]
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="9_mfb53"]
 [ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_ghhv5"]
@@ -40,8 +43,9 @@
 [ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="31_hjjel"]
 [ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Sprites/angry_cat.jpg" id="32_vngng"]
 [ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Sprites/happy_cat.jpg" id="33_vidbx"]
+[ext_resource type="Shader" uid="uid://ckro6x75xtqp5" path="res://Minigames/FotomatonMinigame/Shaders/screen_shine.gdshader" id="33_wurak"]
 [ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="34_yaku2"]
-[ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/winner_screen.tscn" id="35_3y0c8"]
+[ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
 [ext_resource type="Material" uid="uid://d0k48sjlksfwc" path="res://Minigames/FotomatonMinigame/Materials/toon_material.tres" id="40_fpfjd"]
 [ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
@@ -194,6 +198,13 @@ font = ExtResource("28_dxln6")
 font_size = 40
 outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ty0te"]
+shader = ExtResource("33_wurak")
+shader_parameter/progress = 0.0
+shader_parameter/angle_deg = 45.0000021375
+shader_parameter/line_color = Color(1, 1, 1, 1)
+shader_parameter/line_width = 32.0000014725
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
 shader = ExtResource("18_jvvej")
 shader_parameter/effect_amount = 1.4
@@ -315,25 +326,26 @@ texture_filter = 1
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2r0"]
 shader = ExtResource("44_dxln6")
 shader_parameter/use_screen = true
-shader_parameter/curvature = 0.1
+shader_parameter/curvature = 0.050000002375
 shader_parameter/corner_radius = 0.06
 shader_parameter/border_color = Color(0, 0, 0, 1)
 shader_parameter/scanlines = 0.35
 shader_parameter/scanline_size = 3.0
 shader_parameter/vignette = 0.35
-shader_parameter/brightness = 1.4270000440325
+shader_parameter/brightness = 1.00000002375
 shader_parameter/rgb_mask = false
 shader_parameter/mask_strength = 0.3
 shader_parameter/interference = 0.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
-[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "ui_canvas")]
+[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "audio_manager", "ui_canvas")]
 script = ExtResource("1_0gvx6")
 minigame_timer = NodePath("Minigame Timer")
 fotomaton_camera = NodePath("Fotomaton Camera")
 winners_presenter = NodePath("Winners Presenter")
 poses_manager = NodePath("Poses Manager")
+audio_manager = NodePath("Audio Manager")
 ui_canvas = [NodePath("HUD Layer")]
 minigameData = ExtResource("2_30vxo")
 
@@ -342,6 +354,12 @@ script = ExtResource("3_h25le")
 sfx_collection = Dictionary[StringName, AudioStream]({
 &"battery": ExtResource("4_r5205"),
 &"take_photo": ExtResource("5_ak2v0")
+})
+music_collection = Dictionary[StringName, AudioStream]({
+&"": null,
+&"losers": ExtResource("7_15l8i"),
+&"minigame": ExtResource("8_15l8i"),
+&"winners": ExtResource("6_gk2r0")
 })
 
 [node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("label")]
@@ -381,10 +399,13 @@ target_pose_image = NodePath("../HUD Layer/Target Pose")
 [node name="Current Pose Timer" type="Timer" parent="Poses Manager" unique_id=1370710107]
 wait_time = 1.5
 
-[node name="Winners Presenter" type="Node" parent="." unique_id=879636362 node_paths=PackedStringArray("main_camera", "winner_screen")]
+[node name="Winners Presenter" type="Node" parent="." unique_id=879636362 node_paths=PackedStringArray("main_camera", "winner_screen", "audio_manager", "screen_effect")]
 script = ExtResource("27_h25le")
 main_camera = NodePath("../Main Camera")
 winner_screen = NodePath("../fotomaton_fake/Screen Viewport/Winner Screen")
+audio_manager = NodePath("../Audio Manager")
+screen_effect = NodePath("../fotomaton_fake/Screen Viewport/Screen Effect")
+display_time = 4.5
 
 [node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301 node_paths=PackedStringArray("effects")]
 layer = -10
@@ -429,7 +450,7 @@ texture = ExtResource("32_vngng")
 expand_mode = 1
 script = ExtResource("20_dxln6")
 
-[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides", "camera_elements")]
+[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides", "camera_elements", "shine")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -449,6 +470,7 @@ audio_manager = NodePath("../../Audio Manager")
 camera_guides = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL"), NodePath("Dot")]
 camera_elements = [NodePath("MarginContainer/Content/Battery"), NodePath("MarginContainer/Content/Timer Bg")]
 shoot_duration = 0.1
+shine = NodePath("MarginContainer/Content/Shine Effect")
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
 
@@ -629,6 +651,15 @@ label_settings = SubResource("LabelSettings_ty0te")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Shine Effect" type="ColorRect" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=2120324498]
+material = SubResource("ShaderMaterial_ty0te")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Print Slot" type="Control" parent="HUD Layer" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
 layout_mode = 3
 anchors_preset = 5
@@ -786,7 +817,7 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="fotomaton_fake/Screen Viewport" unique_id=272570358]
+[node name="Screen Effect" type="ColorRect" parent="fotomaton_fake/Screen Viewport" unique_id=272570358]
 material = SubResource("ShaderMaterial_gk2r0")
 anchors_preset = 15
 anchor_right = 1.0

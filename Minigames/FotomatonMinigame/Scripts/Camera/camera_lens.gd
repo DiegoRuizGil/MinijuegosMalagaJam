@@ -16,6 +16,10 @@ class_name CameraLens
 @export var element_delay: float = 0.12
 @export var element_duration: float = 0.25
 
+@export_category("Shine")
+@export var shine: ColorRect
+@export var shine_duration := 0.6
+
 @export_category("Colors")
 @export var turn_on_color: Color
 @export var turn_off_color: Color
@@ -37,7 +41,7 @@ func take_photo() -> void:
 		_tween.kill()
 	
 	flash.flash()
-	audio_manager.play_sfx_id(TAKE_PHOTO_SFX, 0.0, 0.05)
+	audio_manager.play_sfx_by_id(TAKE_PHOTO_SFX, 0.0, 0.05)
 	_tween = create_tween()
 	_tween.tween_property(self, "scale", Vector2.ONE * shoot_scale, shoot_duration) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -70,5 +74,8 @@ func _on_fotomaton_minigame_started(tweens: Array[Tween]) -> void:
 		_tween.tween_property(camera_elements[i], "scale", Vector2.ONE, element_duration) \
 			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT) \
 			.set_delay(i * element_delay)
+	
+	_tween.chain().tween_property(shine, "material:shader_parameter/progress", 1.0, shine_duration) \
+		.from(0.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	tweens.append(_tween)

@@ -9,7 +9,7 @@ minigameName = "Fotomaton"
 description = "juego mu guapo"
 tutorialImage = ExtResource("2_030ip")
 developersAndPosition = Dictionary[String, String]({
-"Angie": "sdfgsdfg",
-"Diego": "sfsdfd"
+"Angie": "arte 3D, diseño",
+"Diego": "programación, diseño"
 })
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"

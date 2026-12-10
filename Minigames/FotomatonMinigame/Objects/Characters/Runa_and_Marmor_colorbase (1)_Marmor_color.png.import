@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2mqvfg0rntse"
-path="res://.godot/imported/user.png-0b67467e787b966b8321b6ac815e162a.ctex"
+uid="uid://bo5vro07hsl2u"
+path.s3tc="res://.godot/imported/Runa_and_Marmor_colorbase (1)_Marmor_color.png-446c3068785b00b010bb1a7f77da97bb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "09de2e6efe8aae67008f5d2f20635812"
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/user.png"
-dest_files=["res://.godot/imported/user.png-0b67467e787b966b8321b6ac815e162a.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Objects/Characters/Runa_and_Marmor_colorbase (1)_Marmor_color.png"
+dest_files=["res://.godot/imported/Runa_and_Marmor_colorbase (1)_Marmor_color.png-446c3068785b00b010bb1a7f77da97bb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

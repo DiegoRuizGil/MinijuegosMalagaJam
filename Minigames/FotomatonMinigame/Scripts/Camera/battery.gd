@@ -42,10 +42,5 @@ func _on_cooldown_finished() -> void:
 	set_process(true)
 	for sprite in cells:
 		sprite.modulate = Color.WHITE
-	audio_manager.play_sfx_id(BATTERY_SFX)
+	audio_manager.play_sfx_by_id(BATTERY_SFX)
 	charged.emit()
-
-
-# FotomatonMinigame.started signal
-func _on_fotomaton_minigame_started(tweens: Array[Tween]) -> void:
-	pass
