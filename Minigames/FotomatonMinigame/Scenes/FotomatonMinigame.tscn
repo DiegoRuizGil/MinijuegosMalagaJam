@@ -7,8 +7,10 @@
 [ext_resource type="AudioStream" uid="uid://0qc25i2ixkey" path="res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV" id="5_ak2v0"]
 [ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="6_fpfjd"]
 [ext_resource type="AudioStream" uid="uid://bwrkm4lquvcwy" path="res://Minigames/FotomatonMinigame/Audio/Music/47. Easy Victory!.mp3" id="6_gk2r0"]
+[ext_resource type="AudioStream" uid="uid://bbqaix1xgysla" path="res://Minigames/FotomatonMinigame/Audio/SFX/ui_pop_0.WAV" id="6_tdds3"]
 [ext_resource type="AudioStream" uid="uid://caayqxgcf3gry" path="res://Minigames/FotomatonMinigame/Audio/Music/48. How Could I Lose.mp3" id="7_15l8i"]
 [ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="7_0377e"]
+[ext_resource type="AudioStream" uid="uid://bdmcgjaa3h04x" path="res://Minigames/FotomatonMinigame/Audio/SFX/camera_locked_0.WAV" id="7_l6ssq"]
 [ext_resource type="AudioStream" uid="uid://1cjwg7gcncuf" path="res://Minigames/FotomatonMinigame/Audio/Music/51. Who Came Out On Top.mp3" id="8_15l8i"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="8_r8d86"]
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="9_mfb53"]
@@ -353,7 +355,9 @@ minigameData = ExtResource("2_30vxo")
 script = ExtResource("3_h25le")
 sfx_collection = Dictionary[StringName, AudioStream]({
 &"battery": ExtResource("4_r5205"),
-&"take_photo": ExtResource("5_ak2v0")
+&"camera_locked": ExtResource("7_l6ssq"),
+&"take_photo": ExtResource("5_ak2v0"),
+&"ui_pop": ExtResource("6_tdds3")
 })
 music_collection = Dictionary[StringName, AudioStream]({
 &"": null,
@@ -470,6 +474,7 @@ audio_manager = NodePath("../../Audio Manager")
 camera_guides = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL"), NodePath("Dot")]
 camera_elements = [NodePath("MarginContainer/Content/Battery"), NodePath("MarginContainer/Content/Timer Bg")]
 shoot_duration = 0.1
+element_delay = 0.25
 shine = NodePath("MarginContainer/Content/Shine Effect")
 turn_on_color = Color(1, 1, 1, 1)
 turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)

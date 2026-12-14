@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://6l0cb2ii6tgo"]
 
-[ext_resource type="Texture2D" uid="uid://b2mqvfg0rntse" path="res://Minigames/FotomatonMinigame/Sprites/Winners/user.png" id="1_a3t08"]
 [ext_resource type="Script" uid="uid://b0mbhv1c8lsyl" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/winner_card.gd" id="1_dy60f"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a3t08"]
+load_path = "res://.godot/imported/user.png-8b9f49c790d20bbc593cc8b2ad85ed1d.ctex"
 
 [sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
 font_size = 50
@@ -36,7 +38,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0)
-texture = ExtResource("1_a3t08")
+texture = SubResource("CompressedTexture2D_a3t08")
 expand_mode = 1
 stretch_mode = 5
 

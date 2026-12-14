@@ -38,6 +38,8 @@ func OnPlayerPressed(playerId: int) -> void:
 		fotomaton_camera.take_photo()
 		if poses_manager.is_desired_pose():
 			_score_point(playerId)
+	else:
+		audio_manager.play_sfx_by_id(&"camera_locked")
 
 
 func game_ended() -> void:
@@ -46,9 +48,11 @@ func game_ended() -> void:
 		ScoreManager.AddVictoryToPlayer(id)
 	
 	_set_ui_visible(false)
+	# TODO: poses_manager.stop()
 	StopMinigame()
 	
 	audio_manager.stop_music(0.5)
+	await get_tree().create_timer(1)
 	await winners_presenter.show_winners(winners)
 	TransitionToNextMinigame()
 	

@@ -4,7 +4,7 @@ class_name FotomatonAudioManager
 @export var sfx_collection: Dictionary[StringName, AudioStream]
 @export var music_collection: Dictionary[StringName, AudioStream]
 
-const SFX_POOL_SIZE := 4
+const SFX_POOL_SIZE := 8
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
 

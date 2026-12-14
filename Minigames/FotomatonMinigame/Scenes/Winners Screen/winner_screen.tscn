@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqjwcstl6q2rv"]
 
 [ext_resource type="Script" uid="uid://mrfg7vrjsugi" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winner_screen.gd" id="1_lg5hm"]
+[ext_resource type="PackedScene" uid="uid://6l0cb2ii6tgo" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_card.tscn" id="2_7fo5p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w4mfu"]
 font_size = 80
@@ -42,3 +43,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 2
+
+[node name="Winner Card" parent="GridContainer" unique_id=1115104252 instance=ExtResource("2_7fo5p")]
+layout_mode = 2
+
+[node name="Winner Card2" parent="GridContainer" unique_id=549643153 instance=ExtResource("2_7fo5p")]
+layout_mode = 2
+
+[node name="Winner Card3" parent="GridContainer" unique_id=4675210 instance=ExtResource("2_7fo5p")]
+layout_mode = 2
+
+[node name="Winner Card4" parent="GridContainer" unique_id=1596962512 instance=ExtResource("2_7fo5p")]
+layout_mode = 2

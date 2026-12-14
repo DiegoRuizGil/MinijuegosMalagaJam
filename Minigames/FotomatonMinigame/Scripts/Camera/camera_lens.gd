@@ -27,6 +27,7 @@ class_name CameraLens
 var _tween: Tween
 
 const TAKE_PHOTO_SFX := &"take_photo"
+const CORNER_POP_SFX := &"ui_pop"
 
 
 func _ready() -> void:
@@ -66,6 +67,8 @@ func _on_fotomaton_minigame_started(tweens: Array[Tween]) -> void:
 	
 	_tween = create_tween().set_parallel()
 	for i in camera_guides.size():
+		_tween.tween_callback(func(): audio_manager.play_sfx_by_id(CORNER_POP_SFX)) \
+			.set_delay(i * element_delay)
 		_tween.tween_property(camera_guides[i], "scale", Vector2.ONE, element_duration) \
 			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT) \
 			.set_delay(i * element_delay)

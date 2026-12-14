@@ -5,7 +5,7 @@ class_name FotomatonWinnerCard
 
 
 func set_player(id: int) -> void:
-	label.text = "Player " + str(id + 1)
+	label.text = "PLAYER " + str(id + 1)
 
 
 func set_as_winner(player_id: int) -> void:
