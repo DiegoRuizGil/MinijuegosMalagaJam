@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctcy87moubk45"
-path.s3tc="res://.godot/imported/Runa_and_Marmor_colorbase (1)_Runa_color.png-fad6d9564733e65d7e13ff7590bbb019.s3tc.ctex"
+uid="uid://dytrxauduha0y"
+path.s3tc="res://.godot/imported/Runa_prueba_otrave_Runa_Gestos_1.png-1e41740568419fe3a753991c1c18d448.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "39242b58a5a37cc4a4b4d601000d3e38"
+"md5": "2f54409fde900da52d07f55689924e60"
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Objects/Characters/Runa_and_Marmor_colorbase (1)_Runa_color.png"
-dest_files=["res://.godot/imported/Runa_and_Marmor_colorbase (1)_Runa_color.png-fad6d9564733e65d7e13ff7590bbb019.s3tc.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Objects/Pruebas/Runa_prueba_otrave_Runa_Gestos_1.png"
+dest_files=["res://.godot/imported/Runa_prueba_otrave_Runa_Gestos_1.png-1e41740568419fe3a753991c1c18d448.s3tc.ctex"]
 
 [params]
 

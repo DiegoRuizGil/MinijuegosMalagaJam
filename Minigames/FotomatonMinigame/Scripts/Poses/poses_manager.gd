@@ -8,8 +8,9 @@ class_name PosesManager
 @export_range(1.0, 20.0, 0.1) var target_pose_weight := 3.0
 @export var poses_array: Array[PoseInfo]
 
-@export_category("Character")
-@export var character: FotomatonCharacter
+@export_category("Characters")
+@export var marmor_character: FotomatonCharacter
+@export var runa_character: FotomatonCharacter
 @export var start_interval := 1.5
 @export var end_interval := 0.4
 @export var speed_curve: Curve
@@ -56,7 +57,8 @@ func _change_current_pose() -> void:
 	for pose in poses_array:
 		weights.append(target_pose_weight if pose == _target_pose else 1.0)
 	_current_pose = poses_array[_rng.rand_weighted(weights)]
-	character.set_pose(_current_pose)
+	marmor_character.set_pose(_current_pose)
+	runa_character.set_pose(_current_pose)
 
 
 func _schedule_next_pose() -> void:

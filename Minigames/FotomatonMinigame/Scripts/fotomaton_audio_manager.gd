@@ -49,7 +49,7 @@ func stop_music(fade_out := 0.5) -> void:
 # --- SFX ---
 func play_sfx_by_id(id: String, volume_db := 0.0, pitch_variation := 0.0) -> void:
 	if sfx_collection.has(id):
-		play_sfx(sfx_collection.get(id), volume_db, pitch_variation)
+		await play_sfx(sfx_collection.get(id), volume_db, pitch_variation)
 
 func play_sfx(stream: AudioStream, volume_db := 0.0, pitch_variation := 0.0) -> void:
 	var p := _get_free_player()
@@ -57,6 +57,7 @@ func play_sfx(stream: AudioStream, volume_db := 0.0, pitch_variation := 0.0) -> 
 	p.volume_db = volume_db
 	p.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
 	p.play()
+	await p.finished
 
 
 func _get_free_player() -> AudioStreamPlayer:

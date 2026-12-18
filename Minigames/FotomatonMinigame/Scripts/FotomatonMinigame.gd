@@ -52,7 +52,11 @@ func game_ended() -> void:
 	StopMinigame()
 	
 	audio_manager.stop_music(0.5)
-	await get_tree().create_timer(1)
+	await get_tree().create_timer(0.5).timeout
+	await audio_manager.play_sfx_by_id(&"finish_minigame")
+	await get_tree().create_timer(0.5).timeout
+	await audio_manager.play_sfx_by_id(&"finish_minigame")
+	
 	await winners_presenter.show_winners(winners)
 	TransitionToNextMinigame()
 	

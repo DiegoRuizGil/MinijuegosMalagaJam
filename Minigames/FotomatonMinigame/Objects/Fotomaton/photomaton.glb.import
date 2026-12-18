@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://tkpey2r1gsi4"
-path="res://.godot/imported/Runa_and_Marmor_colorbase (1).glb-be9097d65d15ad307bdc18f8068f4ddd.scn"
+uid="uid://cr0myed1l20ac"
+path="res://.godot/imported/photomaton.glb-575fde94193d968e348e2cd629f7c4cd.scn"
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Objects/Characters/Runa_and_Marmor_colorbase (1).glb"
-dest_files=["res://.godot/imported/Runa_and_Marmor_colorbase (1).glb-be9097d65d15ad307bdc18f8068f4ddd.scn"]
+source_file="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photomaton.glb"
+dest_files=["res://.godot/imported/photomaton.glb-575fde94193d968e348e2cd629f7c4cd.scn"]
 
 [params]
 

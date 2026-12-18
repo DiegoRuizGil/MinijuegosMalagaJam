@@ -7,11 +7,12 @@
 [ext_resource type="AudioStream" uid="uid://0qc25i2ixkey" path="res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV" id="5_ak2v0"]
 [ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="6_fpfjd"]
 [ext_resource type="AudioStream" uid="uid://bwrkm4lquvcwy" path="res://Minigames/FotomatonMinigame/Audio/Music/47. Easy Victory!.mp3" id="6_gk2r0"]
-[ext_resource type="AudioStream" uid="uid://bbqaix1xgysla" path="res://Minigames/FotomatonMinigame/Audio/SFX/ui_pop_0.WAV" id="6_tdds3"]
 [ext_resource type="AudioStream" uid="uid://caayqxgcf3gry" path="res://Minigames/FotomatonMinigame/Audio/Music/48. How Could I Lose.mp3" id="7_15l8i"]
 [ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="7_0377e"]
+[ext_resource type="AudioStream" uid="uid://dma213k0x8qv8" path="res://Minigames/FotomatonMinigame/Audio/SFX/ui_pop_2.wav" id="7_jvvej"]
 [ext_resource type="AudioStream" uid="uid://bdmcgjaa3h04x" path="res://Minigames/FotomatonMinigame/Audio/SFX/camera_locked_0.WAV" id="7_l6ssq"]
 [ext_resource type="AudioStream" uid="uid://1cjwg7gcncuf" path="res://Minigames/FotomatonMinigame/Audio/Music/51. Who Came Out On Top.mp3" id="8_15l8i"]
+[ext_resource type="AudioStream" uid="uid://d3aw7n6b5ijwt" path="res://Minigames/FotomatonMinigame/Audio/SFX/171203__seidhepriest__whistle-short-3.wav" id="8_jvvej"]
 [ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="8_r8d86"]
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="9_mfb53"]
 [ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_ghhv5"]
@@ -42,16 +43,16 @@
 [ext_resource type="FontFile" uid="uid://bbgutn0cvjnxk" path="res://Minigames/FotomatonMinigame/Fonts/7segment.ttf" id="28_dxln6"]
 [ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_27uhs"]
 [ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/fill-image.png" id="30_weu24"]
-[ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="31_hjjel"]
 [ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Sprites/angry_cat.jpg" id="32_vngng"]
-[ext_resource type="Texture2D" uid="uid://5utvdylesuyj" path="res://Minigames/FotomatonMinigame/Sprites/happy_cat.jpg" id="33_vidbx"]
 [ext_resource type="Shader" uid="uid://ckro6x75xtqp5" path="res://Minigames/FotomatonMinigame/Shaders/screen_shine.gdshader" id="33_wurak"]
-[ext_resource type="PackedScene" uid="uid://6ndk23awi5v3" path="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb" id="34_yaku2"]
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
-[ext_resource type="Material" uid="uid://d0k48sjlksfwc" path="res://Minigames/FotomatonMinigame/Materials/toon_material.tres" id="40_fpfjd"]
 [ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
-[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/stencil_merge_outline.tres" id="44_mfb53"]
+[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/character_outline.tres" id="44_mfb53"]
+[ext_resource type="Shader" uid="uid://ck4cp43bcao5t" path="res://Minigames/FotomatonMinigame/Shaders/toon_shader.gdshader" id="46_jvvej"]
+[ext_resource type="PackedScene" uid="uid://cifpryl01epaa" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photomaton.tscn" id="54_v647w"]
+[ext_resource type="PackedScene" uid="uid://djln4payedhli" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/marmor_character.tscn" id="55_708gk"]
+[ext_resource type="PackedScene" uid="uid://blfva60jyscrt" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/runa_character.tscn" id="56_nem7v"]
 
 [sub_resource type="Curve" id="Curve_vit5a"]
 _data = [Vector2(0, 0), 0.0, 3.181818, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -193,7 +194,7 @@ shader_parameter/outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_dxln6"]
 font = ExtResource("28_dxln6")
 font_size = 40
-font_color = Color(0.7121294, 0.7121294, 0.71212935, 1)
+font_color = Color(0.7137255, 0.7137255, 0.7137255, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
 font = ExtResource("28_dxln6")
@@ -217,113 +218,23 @@ shader_parameter/lens_rect = Vector4(480, 270, 960, 540)
 font_size = 25
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ncjo6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xuoq8"]
+render_priority = 0
+shader = ExtResource("46_jvvej")
+shader_parameter/ToonRampOffset = 0.5
+shader_parameter/ToonRampSmoothness = 0.05
+shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
+shader_parameter/RimPower = 1.0
+shader_parameter/RimCutOff = 0.5
+shader_parameter/RimSmoothness = 0.05
+shader_parameter/RimLightBrightness = 20.0
+shader_parameter/SubSurfDistortion = 1.0
+shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
+shader_parameter/SubSurfBrightness = 3.0
+shader_parameter/SubSurfCutoff = 0.5
+shader_parameter/SubSurfSmoothness = 0.05
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ty0te"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ty0te"]
-shading_mode = 0
-
-[sub_resource type="QuadMesh" id="QuadMesh_ty0te"]
-
-[sub_resource type="Animation" id="Animation_afom1"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Pose Mesh:material_override:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [null]
-}
-
-[sub_resource type="Animation" id="Animation_ncjo6"]
-resource_name = "angry"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Pose Mesh:material_override:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("32_vngng")]
-}
-
-[sub_resource type="Animation" id="Animation_pjw1q"]
-resource_name = "happy"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Pose Mesh:material_override:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("33_vidbx")]
-}
-
-[sub_resource type="Animation" id="Animation_u4coy"]
-resource_name = "sleepy"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Pose Mesh:material_override:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("19_xuoq8")]
-}
-
-[sub_resource type="Animation" id="Animation_obol8"]
-resource_name = "surprise"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Pose Mesh:material_override:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("15_wurak")]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kxi6y"]
-_data = {
-&"RESET": SubResource("Animation_afom1"),
-&"angry": SubResource("Animation_ncjo6"),
-&"happy": SubResource("Animation_pjw1q"),
-&"sleepy": SubResource("Animation_u4coy"),
-&"surprise": SubResource("Animation_obol8")
-}
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_h25le"]
-viewport_path = NodePath("fotomaton_fake/Screen Viewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30vxo"]
-resource_local_to_scene = true
-shading_mode = 0
-albedo_texture = SubResource("ViewportTexture_h25le")
-texture_filter = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_w4mfu"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2r0"]
 shader = ExtResource("44_dxln6")
@@ -339,7 +250,16 @@ shader_parameter/rgb_mask = false
 shader_parameter/mask_strength = 0.3
 shader_parameter/interference = 0.0
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_h25le"]
+viewport_path = NodePath("photomaton/Screen Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30vxo"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_h25le")
+texture_filter = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_w4mfu"]
 
 [node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "audio_manager", "ui_canvas")]
 script = ExtResource("1_0gvx6")
@@ -356,8 +276,9 @@ script = ExtResource("3_h25le")
 sfx_collection = Dictionary[StringName, AudioStream]({
 &"battery": ExtResource("4_r5205"),
 &"camera_locked": ExtResource("7_l6ssq"),
+&"finish_minigame": ExtResource("8_jvvej"),
 &"take_photo": ExtResource("5_ak2v0"),
-&"ui_pop": ExtResource("6_tdds3")
+&"ui_pop": ExtResource("7_jvvej")
 })
 music_collection = Dictionary[StringName, AudioStream]({
 &"": null,
@@ -388,14 +309,15 @@ photo_camera = NodePath("Photo Camera")
 
 [node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
 
-[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "target_pose_item", "character", "target_pose_image")]
+[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "target_pose_item", "marmor_character", "runa_character", "target_pose_image")]
 script = ExtResource("20_8b5tf")
 current_pose_timer = NodePath("Current Pose Timer")
 minigame_timer = NodePath("../Minigame Timer")
 target_pose_item = NodePath("../HUD Layer/Target Pose")
 target_pose_weight = 2.0
 poses_array = Array[ExtResource("21_v647w")]([ExtResource("22_708gk"), ExtResource("23_nem7v"), ExtResource("24_v5le2"), ExtResource("25_nln46")])
-character = NodePath("../Character")
+marmor_character = NodePath("../photomaton/Marmor_character")
+runa_character = NodePath("../photomaton/Runa_character")
 start_interval = 1.0
 speed_curve = SubResource("Curve_vit5a")
 target_pose_image = NodePath("../HUD Layer/Target Pose")
@@ -406,9 +328,9 @@ wait_time = 1.5
 [node name="Winners Presenter" type="Node" parent="." unique_id=879636362 node_paths=PackedStringArray("main_camera", "winner_screen", "audio_manager", "screen_effect")]
 script = ExtResource("27_h25le")
 main_camera = NodePath("../Main Camera")
-winner_screen = NodePath("../fotomaton_fake/Screen Viewport/Winner Screen")
+winner_screen = NodePath("../photomaton/Screen Viewport/Winner Screen")
 audio_manager = NodePath("../Audio Manager")
-screen_effect = NodePath("../fotomaton_fake/Screen Viewport/Screen Effect")
+screen_effect = NodePath("../photomaton/Screen Viewport/Screen Effect")
 display_time = 4.5
 
 [node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301 node_paths=PackedStringArray("effects")]
@@ -744,8 +666,22 @@ label_settings = SubResource("LabelSettings_w4mfu")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
+transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.5218812, 0.85301816, -0.09739855, -0.8489624, 0.51939994, 0.05762911, 13.200607, 1.3406353)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1423973447]
+transform = Transform3D(0.99524546, -0.08308276, 0.050830428, -0.09700298, -0.79852813, 0.5940903, -0.008769138, -0.5961964, -0.80279076, 0.05762911, 13.200607, 4.593442)
+
+[node name="Camera Markers" type="Node" parent="." unique_id=956739439]
+
+[node name="Characters Marker" type="Marker3D" parent="Camera Markers" unique_id=426615476]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5.9122, 3.6220498)
+
+[node name="Screen Marker" type="Marker3D" parent="Camera Markers" unique_id=22175564]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.13839906, 4.679916, 2.2398796)
+
 [node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "screen_effects")]
-transform = Transform3D(1, 0, 0, 0, 0.97778326, 0.20961857, 0, -0.20961857, 0.97778326, 0, 4.323, 3.597)
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659259, 0, 5.9122, 3.6220498)
 script = ExtResource("28_4jpol")
 characters_marker = NodePath("../Camera Markers/Characters Marker")
 screen_marker = NodePath("../Camera Markers/Screen Marker")
@@ -766,54 +702,27 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("30_weu24")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
-transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.5218812, 0.85301816, -0.09739855, -0.8489624, 0.51939994, 0.05762911, 6.8612404, 7.0410347)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=382707131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.264235, 3.1979804, -0.76898384)
+material_override = SubResource("ShaderMaterial_xuoq8")
+material_overlay = ExtResource("44_mfb53")
+mesh = SubResource("CapsuleMesh_225sx")
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1423973447]
-transform = Transform3D(0.99524546, -0.08308275, 0.050830442, -0.09700298, -0.7985281, 0.5940903, -0.008769138, -0.59619635, -0.80279076, 0.05762911, 6.8612404, 10.293841)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1554299786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.168562, 3.9697661, 0.55182886)
+material_override = SubResource("ShaderMaterial_xuoq8")
+material_overlay = ExtResource("44_mfb53")
+mesh = SubResource("CapsuleMesh_225sx")
 
-[node name="Camera Markers" type="Node" parent="." unique_id=956739439]
+[node name="photomaton" parent="." unique_id=1969258921 instance=ExtResource("54_v647w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="Characters Marker" type="Marker3D" parent="Camera Markers" unique_id=426615476]
-transform = Transform3D(1, 0, 0, 0, 0.9776357, 0.21030566, 0, -0.21030566, 0.9776357, 0, 4.323143, 3.597422)
-
-[node name="Screen Marker" type="Marker3D" parent="Camera Markers" unique_id=22175564]
-transform = Transform3D(-1, 1.8325437e-08, -8.548053e-08, 0, 0.97778326, 0.20961857, 8.742278e-08, 0.20961857, -0.97778326, 0, 4.323143, 0.4879217)
-
-[node name="Character" type="Node3D" parent="." unique_id=1104349598 node_paths=PackedStringArray("anim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.579737, -1.5715067)
-script = ExtResource("31_hjjel")
-anim = NodePath("AnimationPlayer")
-
-[node name="Mesh" type="MeshInstance3D" parent="Character" unique_id=1289821771]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, -0.08072162)
-material_override = SubResource("StandardMaterial3D_ncjo6")
-mesh = SubResource("CapsuleMesh_ty0te")
-
-[node name="Pose Mesh" type="MeshInstance3D" parent="Character" unique_id=355253266]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0.0005265698, 0, -0.0005265698, 0.9999999, 0, 1.8442445, 1.010341)
-material_override = SubResource("StandardMaterial3D_ty0te")
-mesh = SubResource("QuadMesh_ty0te")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Character" unique_id=1614020098]
-libraries/ = SubResource("AnimationLibrary_kxi6y")
-
-[node name="fotomaton_fake" parent="." unique_id=882490631 instance=ExtResource("34_yaku2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.4587107, 0, 0)
-
-[node name="Screen Mesh" type="MeshInstance3D" parent="fotomaton_fake" unique_id=1956979195 node_paths=PackedStringArray("viewport")]
-transform = Transform3D(-5.7867844e-08, 0, 1, 0, 2.0966072, 0, -1.323862, 0, -4.371139e-08, -4.103631, 4.206217, -4.347194)
-material_override = SubResource("StandardMaterial3D_30vxo")
-mesh = SubResource("QuadMesh_w4mfu")
-script = ExtResource("35_30vxo")
-viewport = NodePath("../Screen Viewport")
-
-[node name="Screen Viewport" type="SubViewport" parent="fotomaton_fake" unique_id=2047367209]
+[node name="Screen Viewport" type="SubViewport" parent="photomaton" unique_id=2047367209]
 disable_3d = true
-size = Vector2i(647, 1024)
+size = Vector2i(687, 1024)
 render_target_update_mode = 4
 
-[node name="Winner Screen" parent="fotomaton_fake/Screen Viewport" unique_id=2111175678 instance=ExtResource("35_3y0c8")]
+[node name="Winner Screen" parent="photomaton/Screen Viewport" unique_id=2111175678 instance=ExtResource("35_3y0c8")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -822,7 +731,7 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Screen Effect" type="ColorRect" parent="fotomaton_fake/Screen Viewport" unique_id=272570358]
+[node name="Screen Effect" type="ColorRect" parent="photomaton/Screen Viewport" unique_id=272570358]
 material = SubResource("ShaderMaterial_gk2r0")
 anchors_preset = 15
 anchor_right = 1.0
@@ -830,16 +739,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=382707131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.385838, 3.1979804, -1.1711494)
-material_override = ExtResource("40_fpfjd")
-material_overlay = ExtResource("44_mfb53")
-mesh = SubResource("CapsuleMesh_225sx")
+[node name="Screen Mesh" type="MeshInstance3D" parent="photomaton" unique_id=1956979195 node_paths=PackedStringArray("viewport")]
+transform = Transform3D(-7.914204e-08, 0, 1, 0, 2.6985095, 0, -1.8105588, 0, -4.371139e-08, -4.7521577, 4.6761513, 0.78193444)
+material_override = SubResource("StandardMaterial3D_30vxo")
+mesh = SubResource("QuadMesh_w4mfu")
+script = ExtResource("35_30vxo")
+viewport = NodePath("../Screen Viewport")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1554299786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.290164, 3.9697661, 0.14966345)
-material_override = ExtResource("40_fpfjd")
-material_overlay = ExtResource("44_mfb53")
-mesh = SubResource("CapsuleMesh_225sx")
+[node name="Marmor_character" parent="photomaton" unique_id=1346141886 instance=ExtResource("55_708gk")]
+
+[node name="Runa_character" parent="photomaton" unique_id=1892331711 instance=ExtResource("56_nem7v")]
 
 [connection signal="started" from="." to="HUD Layer/Camera Lens" method="_on_fotomaton_minigame_started"]
