@@ -6,8 +6,8 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_824nm")
-shader_parameter/ToonRampOffset = 0.5
-shader_parameter/ToonRampSmoothness = 0.05
+shader_parameter/ToonRampOffset = 0.4950000235125
+shader_parameter/ToonRampSmoothness = 0.190000009025
 shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
 shader_parameter/RimPower = 1.0
 shader_parameter/RimCutOff = 0.5

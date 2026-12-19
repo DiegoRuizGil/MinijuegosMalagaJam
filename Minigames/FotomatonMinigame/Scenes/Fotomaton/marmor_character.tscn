@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="2_ev2gl"]
 [ext_resource type="Shader" uid="uid://dhly8i8ombst0" path="res://Minigames/FotomatonMinigame/Shaders/face_shader.gdshader" id="3_bmn2e"]
 [ext_resource type="Material" uid="uid://kmv34w7yrpyl" path="res://Minigames/FotomatonMinigame/Materials/Characters/marmor_material.tres" id="3_dkyqm"]
-[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/character_outline.tres" id="4_48bw6"]
+[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/marmor_outline.tres" id="4_48bw6"]
 [ext_resource type="Texture2D" uid="uid://t6ygn2jnsgpp" path="res://Minigames/FotomatonMinigame/Objects/Characters/Marmor/Marmor_character_Cuadrícula_Gestos_Marmor.png" id="4_b8pf2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v647w"]

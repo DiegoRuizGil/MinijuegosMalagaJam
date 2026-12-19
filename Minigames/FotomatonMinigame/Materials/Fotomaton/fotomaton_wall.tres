@@ -6,9 +6,9 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_ccl1b")
-shader_parameter/ToonRampOffset = 0.5
-shader_parameter/ToonRampSmoothness = 0.05
-shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
+shader_parameter/ToonRampOffset = 0.238000011305
+shader_parameter/ToonRampSmoothness = 0.2110000100225
+shader_parameter/ToonRampTinting = Color(0.45840502, 0.45840508, 0.45840502, 1)
 shader_parameter/RimPower = 1.0
 shader_parameter/RimCutOff = 0.5
 shader_parameter/RimSmoothness = 0.05

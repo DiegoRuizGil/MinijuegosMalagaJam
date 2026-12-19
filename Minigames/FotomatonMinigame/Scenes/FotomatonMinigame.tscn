@@ -48,8 +48,6 @@
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
 [ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
-[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/character_outline.tres" id="44_mfb53"]
-[ext_resource type="Shader" uid="uid://ck4cp43bcao5t" path="res://Minigames/FotomatonMinigame/Shaders/toon_shader.gdshader" id="46_jvvej"]
 [ext_resource type="PackedScene" uid="uid://cifpryl01epaa" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photomaton.tscn" id="54_v647w"]
 [ext_resource type="PackedScene" uid="uid://djln4payedhli" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/marmor_character.tscn" id="55_708gk"]
 [ext_resource type="PackedScene" uid="uid://blfva60jyscrt" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/runa_character.tscn" id="56_nem7v"]
@@ -218,23 +216,10 @@ shader_parameter/lens_rect = Vector4(480, 270, 960, 540)
 font_size = 25
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xuoq8"]
-render_priority = 0
-shader = ExtResource("46_jvvej")
-shader_parameter/ToonRampOffset = 0.5
-shader_parameter/ToonRampSmoothness = 0.05
-shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
-shader_parameter/RimPower = 1.0
-shader_parameter/RimCutOff = 0.5
-shader_parameter/RimSmoothness = 0.05
-shader_parameter/RimLightBrightness = 20.0
-shader_parameter/SubSurfDistortion = 1.0
-shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
-shader_parameter/SubSurfBrightness = 3.0
-shader_parameter/SubSurfCutoff = 0.5
-shader_parameter/SubSurfSmoothness = 0.05
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_225sx"]
+[sub_resource type="Environment" id="Environment_ambient"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2r0"]
 shader = ExtResource("44_dxln6")
@@ -318,7 +303,7 @@ target_pose_weight = 2.0
 poses_array = Array[ExtResource("21_v647w")]([ExtResource("22_708gk"), ExtResource("23_nem7v"), ExtResource("24_v5le2"), ExtResource("25_nln46")])
 marmor_character = NodePath("../photomaton/Marmor_character")
 runa_character = NodePath("../photomaton/Runa_character")
-start_interval = 1.0
+end_interval = 1.5
 speed_curve = SubResource("Curve_vit5a")
 target_pose_image = NodePath("../HUD Layer/Target Pose")
 
@@ -667,10 +652,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
-transform = Transform3D(0.99524546, -0.08308275, 0.050830446, 3.583174e-08, 0.5218812, 0.85301816, -0.09739855, -0.8489624, 0.51939994, 0.05762911, 13.200607, 1.3406353)
+transform = Transform3D(0.99524546, -0.08308275, 0.050830472, -0.04345254, 0.08831801, 0.9951442, -0.08716857, -0.9926214, 0.084287964, 0.05762911, 8.830249, 1.3406353)
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1423973447]
-transform = Transform3D(0.99524546, -0.08308276, 0.050830428, -0.09700298, -0.79852813, 0.5940903, -0.008769138, -0.5961964, -0.80279076, 0.05762911, 13.200607, 4.593442)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1423973447]
+environment = SubResource("Environment_ambient")
 
 [node name="Camera Markers" type="Node" parent="." unique_id=956739439]
 
@@ -701,18 +686,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("30_weu24")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=382707131]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.264235, 3.1979804, -0.76898384)
-material_override = SubResource("ShaderMaterial_xuoq8")
-material_overlay = ExtResource("44_mfb53")
-mesh = SubResource("CapsuleMesh_225sx")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1554299786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.168562, 3.9697661, 0.55182886)
-material_override = SubResource("ShaderMaterial_xuoq8")
-material_overlay = ExtResource("44_mfb53")
-mesh = SubResource("CapsuleMesh_225sx")
 
 [node name="photomaton" parent="." unique_id=1969258921 instance=ExtResource("54_v647w")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)

@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://dhly8i8ombst0" path="res://Minigames/FotomatonMinigame/Shaders/face_shader.gdshader" id="3_glntu"]
 [ext_resource type="Texture2D" uid="uid://b8b36sh6rtpr4" path="res://Minigames/FotomatonMinigame/Objects/Characters/Runa/Runa_character_Runa_Gestos.png.png" id="4_tg72f"]
 [ext_resource type="Material" uid="uid://85e8r8ggwfi6" path="res://Minigames/FotomatonMinigame/Materials/Characters/runa_material.tres" id="5_tg72f"]
-[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/character_outline.tres" id="6_et88p"]
+[ext_resource type="Material" uid="uid://cfi51memc06gx" path="res://Minigames/FotomatonMinigame/Materials/Characters/runa_outline.tres" id="6_et88p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bmn2e"]
 render_priority = 0

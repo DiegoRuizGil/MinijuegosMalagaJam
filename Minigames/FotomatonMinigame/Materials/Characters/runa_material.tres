@@ -6,16 +6,16 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_r2kpe")
-shader_parameter/ToonRampOffset = 0.5
-shader_parameter/ToonRampSmoothness = 0.05
-shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
-shader_parameter/RimPower = 1.0
-shader_parameter/RimCutOff = 0.5
-shader_parameter/RimSmoothness = 0.05
-shader_parameter/RimLightBrightness = 20.0
+shader_parameter/ToonRampOffset = 0.446000021185
+shader_parameter/ToonRampSmoothness = 0.894000042465
+shader_parameter/ToonRampTinting = Color(0.13682577, 0.13682574, 0.13682571, 1)
+shader_parameter/RimPower = 10.0
+shader_parameter/RimCutOff = 0.9830000466925
+shader_parameter/RimSmoothness = 0.3210000152475
+shader_parameter/RimLightBrightness = 1.0000000475
 shader_parameter/SubSurfDistortion = 1.0
 shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
-shader_parameter/SubSurfBrightness = 3.0
+shader_parameter/SubSurfBrightness = 1.0000000475
 shader_parameter/SubSurfCutoff = 0.5
 shader_parameter/SubSurfSmoothness = 0.05
 shader_parameter/Texture = ExtResource("2_cwskk")

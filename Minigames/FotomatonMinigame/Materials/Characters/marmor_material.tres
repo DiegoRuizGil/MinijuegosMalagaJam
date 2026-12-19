@@ -6,13 +6,13 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_jcoem")
-shader_parameter/ToonRampOffset = 0.5
-shader_parameter/ToonRampSmoothness = 0.05
-shader_parameter/ToonRampTinting = Color(0, 0, 0, 1)
-shader_parameter/RimPower = 1.0
-shader_parameter/RimCutOff = 0.5
-shader_parameter/RimSmoothness = 0.05
-shader_parameter/RimLightBrightness = 20.0
+shader_parameter/ToonRampOffset = 0.374000017765
+shader_parameter/ToonRampSmoothness = 0.2390000113525
+shader_parameter/ToonRampTinting = Color(0.21230483, 0.21230483, 0.21230483, 1)
+shader_parameter/RimPower = 1.0000000475
+shader_parameter/RimCutOff = 0.4210000199975
+shader_parameter/RimSmoothness = 0.57200002717
+shader_parameter/RimLightBrightness = 16.3770007779075
 shader_parameter/SubSurfDistortion = 1.0
 shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
 shader_parameter/SubSurfBrightness = 3.0
