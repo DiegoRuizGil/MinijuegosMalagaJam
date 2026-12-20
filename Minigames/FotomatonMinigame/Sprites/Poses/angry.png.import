@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0wrhm74e8dxp"
-path="res://.godot/imported/fill-image.png-0e49c40718e5df6ab603c49f64973d90.ctex"
+uid="uid://cf05upjhku2kj"
+path="res://.godot/imported/angry.png-55c26785b8c48a5ccc1fceb85426c04e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/fill-image.png"
-dest_files=["res://.godot/imported/fill-image.png-0e49c40718e5df6ab603c49f64973d90.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/Poses/angry.png"
+dest_files=["res://.godot/imported/angry.png-55c26785b8c48a5ccc1fceb85426c04e.ctex"]
 
 [params]
 

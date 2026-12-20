@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6tpk7pi43mu7"
-path.s3tc="res://.godot/imported/angry_cat.jpg-db333599d4b2d9c73afa849c1fe665be.s3tc.ctex"
+uid="uid://dwiwh5wf6wt18"
+path.s3tc="res://.godot/imported/photo_happy.png-4dcafa067973f71ba078702456036199.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "a74fd399b9c5fd81781a9e70afa1672e"
+}
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/angry_cat.jpg"
-dest_files=["res://.godot/imported/angry_cat.jpg-db333599d4b2d9c73afa849c1fe665be.s3tc.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photo_happy.png"
+dest_files=["res://.godot/imported/photo_happy.png-4dcafa067973f71ba078702456036199.s3tc.ctex"]
 
 [params]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://6ndk23awi5v3"
-path="res://.godot/imported/fotomaton_fake.glb-54c5b52a575788e6feea900a84ad900e.scn"
+uid="uid://ccpg70kkxp105"
+path="res://.godot/imported/photo.glb-95784b51fed8ff52be9a6764317e289b.scn"
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Objects/fotomaton_fake.glb"
-dest_files=["res://.godot/imported/fotomaton_fake.glb-54c5b52a575788e6feea900a84ad900e.scn"]
+source_file="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photo.glb"
+dest_files=["res://.godot/imported/photo.glb-95784b51fed8ff52be9a6764317e289b.scn"]
 
 [params]
 

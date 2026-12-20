@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2r1xrhcn8bna"
-path="res://.godot/imported/Captura de pantalla 2026-12-01 190415.png-f0f47332fa071310304d43fb53304533.ctex"
+uid="uid://0wrhm74e8dxp"
+path="res://.godot/imported/fill-image.png-25a5a9a03872cd9e636f4a64792e4d0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/Captura de pantalla 2026-12-01 190415.png"
-dest_files=["res://.godot/imported/Captura de pantalla 2026-12-01 190415.png-f0f47332fa071310304d43fb53304533.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/UI/fill-image.png"
+dest_files=["res://.godot/imported/fill-image.png-25a5a9a03872cd9e636f4a64792e4d0b.ctex"]
 
 [params]
 

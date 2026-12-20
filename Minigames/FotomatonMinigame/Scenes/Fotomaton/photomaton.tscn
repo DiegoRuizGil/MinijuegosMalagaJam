@@ -11,6 +11,9 @@
 [node name="cortina" parent="." index="0" unique_id=529267432]
 material_override = ExtResource("2_qghik")
 
+[node name="photo" parent="." index="1" unique_id=1919049077]
+visible = false
+
 [node name="room" parent="." index="2" unique_id=1570386515]
 material_override = ExtResource("2_2scst")
 

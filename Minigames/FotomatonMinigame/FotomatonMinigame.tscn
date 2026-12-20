@@ -17,37 +17,35 @@
 [ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="9_mfb53"]
 [ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_ghhv5"]
 [ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/Camera/camera_lens.gd" id="12_h3tsv"]
-[ext_resource type="Texture2D" uid="uid://bkhuwe7afwu2k" path="res://Minigames/FotomatonMinigame/Sprites/crosshair-080.png" id="13_gk2r0"]
+[ext_resource type="Texture2D" uid="uid://bkhuwe7afwu2k" path="res://Minigames/FotomatonMinigame/Sprites/UI/crosshair-080.png" id="13_gk2r0"]
 [ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/Camera/print_slot.gd" id="14_15l8i"]
-[ext_resource type="Texture2D" uid="uid://mpqdrobkdwnb" path="res://Minigames/FotomatonMinigame/Sprites/surprise_cat.jpg" id="15_wurak"]
-[ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Sprites/pngwing.com.png" id="16_tdds3"]
+[ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Sprites/UI/pngwing.com.png" id="16_tdds3"]
 [ext_resource type="Script" uid="uid://cenajphi03xy7" path="res://Minigames/FotomatonMinigame/Scripts/Camera/polaroid.gd" id="17_l6ssq"]
 [ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="18_jvvej"]
-[ext_resource type="Texture2D" uid="uid://oug5daolt3v8" path="res://Minigames/FotomatonMinigame/Sprites/sleepy_cat.jpg" id="19_xuoq8"]
 [ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="20_8b5tf"]
 [ext_resource type="Script" uid="uid://84bkumstno1t" path="res://Minigames/FotomatonMinigame/Scripts/Poses/target_pose.gd" id="20_dxln6"]
 [ext_resource type="Material" uid="uid://dcim1cwkpvp7h" path="res://Minigames/FotomatonMinigame/Materials/2d_outline_material.tres" id="21_r8d86"]
 [ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="21_v647w"]
 [ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="22_708gk"]
 [ext_resource type="Shader" uid="uid://bbgu342hrdbdw" path="res://Minigames/FotomatonMinigame/Shaders/2d_outline.gdshader" id="23_ghhv5"]
-[ext_resource type="Texture2D" uid="uid://cnd47ep3we217" path="res://Minigames/FotomatonMinigame/Sprites/white-circle.svg" id="23_mfb53"]
+[ext_resource type="Texture2D" uid="uid://cnd47ep3we217" path="res://Minigames/FotomatonMinigame/Sprites/UI/white-circle.svg" id="23_mfb53"]
 [ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="23_nem7v"]
 [ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="24_v5le2"]
-[ext_resource type="Texture2D" uid="uid://b35ud4cewuu6c" path="res://Minigames/FotomatonMinigame/Sprites/battery.svg" id="25_mfb53"]
+[ext_resource type="Texture2D" uid="uid://b35ud4cewuu6c" path="res://Minigames/FotomatonMinigame/Sprites/UI/battery.svg" id="25_mfb53"]
 [ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="25_nln46"]
-[ext_resource type="Texture2D" uid="uid://dilb8cmfqk04v" path="res://Minigames/FotomatonMinigame/Sprites/battery_cell.svg" id="27_ghhv5"]
+[ext_resource type="Texture2D" uid="uid://dilb8cmfqk04v" path="res://Minigames/FotomatonMinigame/Sprites/UI/battery_cell.svg" id="27_ghhv5"]
 [ext_resource type="Script" uid="uid://yns6dpg4bfdf" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winners_presenter.gd" id="27_h25le"]
 [ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="27_khtqt"]
 [ext_resource type="Script" uid="uid://cg2plflsjsash" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_main_camera.gd" id="28_4jpol"]
 [ext_resource type="Script" uid="uid://ysb8fset7s32" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_screen_effects.gd" id="28_ak2v0"]
 [ext_resource type="FontFile" uid="uid://bbgutn0cvjnxk" path="res://Minigames/FotomatonMinigame/Fonts/7segment.ttf" id="28_dxln6"]
 [ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_27uhs"]
-[ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/fill-image.png" id="30_weu24"]
-[ext_resource type="Texture2D" uid="uid://b6tpk7pi43mu7" path="res://Minigames/FotomatonMinigame/Sprites/angry_cat.jpg" id="32_vngng"]
+[ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/UI/fill-image.png" id="30_weu24"]
 [ext_resource type="Shader" uid="uid://ckro6x75xtqp5" path="res://Minigames/FotomatonMinigame/Shaders/screen_shine.gdshader" id="33_wurak"]
 [ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_screen.tscn" id="35_3y0c8"]
 [ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
 [ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
+[ext_resource type="PackedScene" uid="uid://bkqij6wvii8ur" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photo.tscn" id="49_15l8i"]
 [ext_resource type="PackedScene" uid="uid://cifpryl01epaa" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photomaton.tscn" id="54_v647w"]
 [ext_resource type="PackedScene" uid="uid://djln4payedhli" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/marmor_character.tscn" id="55_708gk"]
 [ext_resource type="PackedScene" uid="uid://blfva60jyscrt" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/runa_character.tscn" id="56_nem7v"]
@@ -166,6 +164,8 @@ shader_parameter/rgb_mask = false
 shader_parameter/mask_strength = 0.3
 shader_parameter/interference = 0.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gk2r0"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
 atlas = ExtResource("13_gk2r0")
 region = Rect2(0, 0, 64, 64)
@@ -206,11 +206,15 @@ shader_parameter/angle_deg = 45.0000021375
 shader_parameter/line_color = Color(1, 1, 1, 1)
 shader_parameter/line_width = 32.0000014725
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_15l8i"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
 shader = ExtResource("18_jvvej")
 shader_parameter/effect_amount = 1.4
 shader_parameter/screen_size = Vector2(1920, 1080)
 shader_parameter/lens_rect = Vector4(480, 270, 960, 540)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wurak"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w4mfu"]
 font_size = 25
@@ -357,7 +361,7 @@ offset_top = -216.0
 offset_right = 384.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
-texture = ExtResource("32_vngng")
+texture = SubResource("CompressedTexture2D_gk2r0")
 expand_mode = 1
 script = ExtResource("20_dxln6")
 
@@ -580,7 +584,7 @@ anchor_right = 0.5
 grow_horizontal = 2
 script = ExtResource("14_15l8i")
 polaroid = NodePath("Polaroid")
-debug_photo = ExtResource("15_wurak")
+debug_photo = SubResource("CompressedTexture2D_15l8i")
 audio_manager = NodePath("../../Audio Manager")
 show_time = 0.75
 reveal_time = 0.25
@@ -620,7 +624,7 @@ offset_right = 176.0
 offset_bottom = 218.0
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0)
-texture = ExtResource("19_xuoq8")
+texture = SubResource("CompressedTexture2D_wurak")
 expand_mode = 1
 
 [node name="Player Tag" type="ColorRect" parent="HUD Layer/Print Slot/Polaroid" unique_id=1536471634]
@@ -722,5 +726,7 @@ viewport = NodePath("../Screen Viewport")
 [node name="Marmor_character" parent="photomaton" unique_id=1346141886 instance=ExtResource("55_708gk")]
 
 [node name="Runa_character" parent="photomaton" unique_id=1892331711 instance=ExtResource("56_nem7v")]
+
+[node name="photo2" parent="photomaton" unique_id=297297346 instance=ExtResource("49_15l8i")]
 
 [connection signal="started" from="." to="HUD Layer/Camera Lens" method="_on_fotomaton_minigame_started"]

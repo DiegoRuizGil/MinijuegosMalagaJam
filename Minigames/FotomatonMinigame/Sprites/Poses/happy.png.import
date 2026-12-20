@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b35ud4cewuu6c"
-path="res://.godot/imported/battery.svg-faffe6ab624b7574d92dd3d39e19b9fd.ctex"
+uid="uid://c6ybj8begk6hb"
+path="res://.godot/imported/happy.png-2f6acc47dde8fc13eb61f0e81427a89f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/battery.svg"
-dest_files=["res://.godot/imported/battery.svg-faffe6ab624b7574d92dd3d39e19b9fd.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/Poses/happy.png"
+dest_files=["res://.godot/imported/happy.png-2f6acc47dde8fc13eb61f0e81427a89f.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

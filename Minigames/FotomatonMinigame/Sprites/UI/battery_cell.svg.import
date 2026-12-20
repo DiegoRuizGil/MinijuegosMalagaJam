@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dilb8cmfqk04v"
-path="res://.godot/imported/battery_cell.svg-c9da84544c5bb4867e60158c9a6035ff.ctex"
+path="res://.godot/imported/battery_cell.svg-bd6f636950a65fc5f91a7055430b05f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/FotomatonMinigame/Sprites/battery_cell.svg"
-dest_files=["res://.godot/imported/battery_cell.svg-c9da84544c5bb4867e60158c9a6035ff.ctex"]
+source_file="res://Minigames/FotomatonMinigame/Sprites/UI/battery_cell.svg"
+dest_files=["res://.godot/imported/battery_cell.svg-bd6f636950a65fc5f91a7055430b05f8.ctex"]
 
 [params]
 
